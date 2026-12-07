@@ -105,12 +105,15 @@ body:has(.portfolio-sections) .header-cv { border-radius:999px; padding-inline:1
 @media (min-width:801px) {
     #inicio.hero {
         padding-inline:max(clamp(20px,2.4vw,40px),calc((100% - 1600px)/2));
-        grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
-        gap:clamp(8px,1.2vw,20px);
+        grid-template-columns:minmax(0,min(48%,620px)) minmax(0,1fr);
+        gap:0;
     }
     #inicio .hero-intro { display:contents; }
     #inicio .hero-media { justify-self:start; place-items:center start; }
-    #inicio .hero-media img { justify-self:start; transform:none; }
+    #inicio .hero-media img { justify-self:start; transform:translateX(-7%); max-height:min(72svh,650px); }
+    .portfolio-sections .shell { width:min(1600px,calc(100% - clamp(40px,4.8vw,80px))); max-width:none; }
+    body:has(.portfolio-sections) .site-header .header-inner,
+    body:has(.portfolio-sections) .site-footer .shell { width:min(1600px,calc(100% - clamp(40px,4.8vw,80px))); max-width:none; }
 }
 
 /* Mobile — referência visual: foto ampla, hierarquia forte e ações compactas. */
