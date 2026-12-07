@@ -554,3 +554,65 @@ body {
     .contact-panel { gap: 24px; }
     .footer-inner { gap: 12px; }
 }
+
+
+/* Refinamento de abertura mobile e rodapé: somente apresentação. */
+.services, .about-section, .profile-grid, .contact-panel,
+.profile-experience, .project-card + .project-card {
+    border-top: 0;
+}
+.section-heading {
+    border-left: 0;
+    padding-left: 0;
+}
+.profile-experience { padding-top: 0; }
+.contact-panel { padding-top: 0; }
+.footer-nav { display: none; }
+.site-footer { border-top-color: #183951; }
+.footer-inner { gap: 12px 24px; padding-block: 18px; }
+
+@media (max-width: 600px) {
+    .header-inner { gap: 8px; min-height: 60px; }
+    .hero {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+        padding-block: 8px 30px;
+    }
+    .hero-media { grid-row: 1; width: 100%; height: auto; }
+    .hero-media img {
+        width: min(49vw, 190px);
+        height: auto;
+        max-width: 100%;
+        mask-image: linear-gradient(to bottom, #000 0 96%, transparent 100%);
+    }
+    .hero-copy { padding: 0; text-align: center; }
+    .hero-copy .eyebrow { font-size: .69rem; }
+    .hero h1 {
+        font-size: clamp(1.8rem, 7.8vw, 2.55rem);
+        max-width: 17ch;
+        margin-top: 7px;
+        line-height: 1.08;
+        text-wrap: balance;
+    }
+    .hero-description {
+        font-size: .91rem;
+        line-height: 1.45;
+        margin-top: 10px;
+    }
+    .hero-actions { margin-top: 12px; gap: 7px; }
+    .hero-actions .btn { min-height: 44px; }
+    .availability { margin-top: 9px; font-size: .77rem; }
+    .footer-inner {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 9px;
+        padding-block: 18px;
+    }
+    .footer-inner .brand { justify-content: center; }
+    .footer-inner .brand .icon { width: 24px; height: 24px; }
+}
+@media (max-width: 600px) and (max-height: 740px) {
+    .hero-media img { width: min(44vw, 155px); }
+    .hero { gap: 6px; padding-top: 4px; }
+}
