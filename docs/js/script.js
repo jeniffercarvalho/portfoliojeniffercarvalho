@@ -149,43 +149,6 @@ if ('IntersectionObserver' in window && 'animate' in Element.prototype) {
     syncReveal();
 }
 
-const techFilters = document.querySelector('.tech-filters');
-const techCatalog = document.querySelector('#tech-catalog');
-
-if (techFilters && techCatalog) {
-    const filters = Array.from(techFilters.querySelectorAll('button[data-tech-filter]'));
-    const groups = Array.from(techCatalog.querySelectorAll('[data-tech-category]'));
-    const count = document.querySelector('#tech-count');
-
-    function filterTechnologies(selected, announce = false) {
-        const category = selected.dataset.techFilter;
-        techCatalog.dataset.active = category;
-        let shown = 0;
-
-        for (const group of groups) {
-            group.hidden = category !== 'all' && group.dataset.techCategory !== category;
-            if (!group.hidden) shown += group.querySelectorAll('li').length;
-        }
-        for (const filter of filters) {
-            filter.setAttribute('aria-pressed', String(filter === selected));
-        }
-
-        if (announce && count) {
-            count.textContent = `${shown} ${shown === 1 ? 'tecnologia exibida' : 'tecnologias exibidas'}`;
-        }
-    }
-
-    const initialFilter = filters.find(filter => filter.getAttribute('aria-pressed') === 'true');
-    if (initialFilter) {
-        filterTechnologies(initialFilter);
-        techFilters.hidden = false;
-        techFilters.addEventListener('click', event => {
-            const selected = event.target.closest('button[data-tech-filter]');
-            if (selected) filterTechnologies(selected, true);
-        });
-    }
-}
-
 function openLegacyProjectsLink() {
     if (location.hash === '#projetos' && !document.getElementById('projetos')) {
         location.replace('projects.html');

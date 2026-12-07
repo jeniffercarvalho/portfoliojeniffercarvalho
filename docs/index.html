@@ -18,8 +18,8 @@
     <meta property="og:image:alt" content="Jeniffer Carvalho, desenvolvedora de software e fundadora da SD Soluções Digitais">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="images/portfolio-icon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles/style.css?v=20261207-sobre">
-    <script defer src="js/script.js?v=20261207-projetos"></script>
+    <link rel="stylesheet" href="styles/style.css?v=20261207-abertura">
+    <script defer src="js/script.js?v=20261207-abertura"></script>
 </head>
 <body>
 <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -83,6 +83,7 @@
 
     <section class="shell services" id="servicos" aria-labelledby="titulo-servicos" data-reveal>
         <h2 class="sr-only services-title" id="titulo-servicos">Soluções que desenvolvo</h2>
+        <p class="services-intro">Tecnologia aplicada às necessidades de cada negócio.</p>
         <ul class="services-list">
             <li><svg class="icon" aria-hidden="true"><use href="#icon-monitor"></use></svg><span>Sites institucionais</span></li>
             <li><svg class="icon" aria-hidden="true"><use href="#icon-layers"></use></svg><span>Landing pages</span></li>
@@ -134,17 +135,8 @@
 
     <section class="shell profile-tech" id="skills" aria-labelledby="titulo-skills" data-reveal>
         <h2 id="titulo-skills"><svg class="icon" aria-hidden="true"><use href="#icon-code"></use></svg> Tecnologias</h2>
-        <div class="tech-filters" role="group" aria-label="Filtrar tecnologias" hidden>
-            <button type="button" data-tech-filter="all" aria-pressed="true" aria-controls="tech-catalog">Todas</button>
-            <button type="button" data-tech-filter="frontend" aria-pressed="false" aria-controls="tech-catalog">Frontend</button>
-            <button type="button" data-tech-filter="backend" aria-pressed="false" aria-controls="tech-catalog">Backend</button>
-            <button type="button" data-tech-filter="data" aria-pressed="false" aria-controls="tech-catalog">Banco de dados</button>
-            <button type="button" data-tech-filter="infra" aria-pressed="false" aria-controls="tech-catalog">Infraestrutura</button>
-            <button type="button" data-tech-filter="tools" aria-pressed="false" aria-controls="tech-catalog">Ferramentas</button>
-        </div>
-        <p class="sr-only" aria-live="polite" id="tech-count"></p>
-        <div class="tech-grid" id="tech-catalog">
-            <div class="tech-group tech-group--frontend" data-tech-category="frontend">
+        <div class="tech-groups">
+            <div class="tech-group">
                 <h3>Frontend</h3>
                 <ul class="tech-list">
                     <li><img src="images/tech/html5.svg" width="20" height="20" alt="" loading="lazy"><span>HTML5</span></li>
@@ -156,13 +148,13 @@
                     <li><img src="images/tech/tailwindcss.svg" width="20" height="20" alt="" loading="lazy"><span>Tailwind CSS</span></li>
                 </ul>
             </div>
-            <div class="tech-group" data-tech-category="backend">
+            <div class="tech-group">
                 <h3>Backend</h3>
                 <ul class="tech-list">
                     <li><img src="images/tech/nodejs.svg" width="20" height="20" alt="" loading="lazy"><span>Node.js</span></li>
                 </ul>
             </div>
-            <div class="tech-group" data-tech-category="data">
+            <div class="tech-group">
                 <h3>Banco de dados</h3>
                 <ul class="tech-list">
                     <li><img src="images/tech/mysql.svg" width="20" height="20" alt="" loading="lazy"><span>MySQL</span></li>
@@ -170,14 +162,14 @@
                     <li><img src="images/tech/supabase.svg" width="20" height="20" alt="" loading="lazy"><span>Supabase</span></li>
                 </ul>
             </div>
-            <div class="tech-group" data-tech-category="infra">
+            <div class="tech-group">
                 <h3>Infraestrutura e publicação</h3>
                 <ul class="tech-list">
                     <li><img src="images/tech/github.svg" width="20" height="20" alt="" loading="lazy"><span>GitHub Pages</span></li>
                     <li><img src="images/tech/vercel.svg" width="20" height="20" alt="" loading="lazy"><span>Vercel</span></li>
                 </ul>
             </div>
-            <div class="tech-group" data-tech-category="tools">
+            <div class="tech-group">
                 <h3>Versionamento e ferramentas</h3>
                 <ul class="tech-list">
                     <li><img src="images/tech/git.svg" width="20" height="20" alt="" loading="lazy"><span>Git</span></li>
