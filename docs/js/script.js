@@ -60,7 +60,8 @@ header.addEventListener('keydown', event => {
 });
 
 const links = Array.from(menu.querySelectorAll('a[href^="#"]'));
-const sections = links.map(link => ({ link, section: document.getElementById(link.hash.slice(1)) }));
+const sections = links.map(link => ({ link, section: document.getElementById(link.hash.slice(1)) }))
+    .filter(({ section }) => section);
 sections.sort((first, second) =>
     first.section.compareDocumentPosition(second.section) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1
 );
@@ -102,7 +103,7 @@ function updateCurrentSection() {
 }
 
 function scheduleSectionUpdate() {
-    if (!menuFrame) menuFrame = window.requestAnimationFrame(updateCurrentSection);
+    if (sections.length && !menuFrame) menuFrame = window.requestAnimationFrame(updateCurrentSection);
 }
 
 window.addEventListener('scroll', scheduleSectionUpdate, { passive: true });
@@ -184,3 +185,12 @@ if (techFilters && techCatalog) {
         });
     }
 }
+
+function openLegacyProjectsLink() {
+    if (location.hash === '#projetos' && !document.getElementById('projetos')) {
+        location.replace('projects.html');
+    }
+}
+
+window.addEventListener('hashchange', openLegacyProjectsLink);
+openLegacyProjectsLink();
