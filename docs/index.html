@@ -20,7 +20,7 @@
     <link rel="icon" href="images/portfolio-icon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles/style.css?v=20261207-abertura-azul">
     <script defer src="js/script.js?v=20261207-abertura"></script>
-    <link rel="stylesheet" href="styles/sections.css?v=2">
+    <link rel="stylesheet" href="styles/sections.css?v=3">
     <script defer src="js/sections.js?v=1"></script>
 </head>
 <body>
@@ -40,6 +40,7 @@
     <symbol id="icon-book" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5-10-5Zm5 3v5c3 3 7 3 10 0v-5m5-3v7"/></symbol>
     <symbol id="icon-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 13h18m-10 0v2h2v-2"/></symbol>
     <symbol id="icon-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4L22 2Zm0 0L11 13"/></symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 2 21 6v6c0 5-4 8-9 10-5-2-9-5-9-10V6l9-4Z"/><path d="m8 12 3 3 5-6"/></symbol>
     <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
     <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
 </svg>
@@ -53,10 +54,10 @@
         </a>
         <nav class="site-nav" id="menu-principal" aria-label="Navegação principal">
             <a href="#inicio" aria-current="location">Início</a>
+            <a href="#servicos">Soluções</a>
             <a href="#sobre">Sobre</a>
-            <a href="projects.html">Projetos</a>
-            <a href="#servicos">Serviços</a>
             <a href="#experiencia">Experiência</a>
+            <a href="#skills">Tecnologias</a>
             <a href="#contato">Contato</a>
         </nav>
         <a class="btn btn-small header-cv" href="Jeniffer_Carvalho_CV_TI.pdf" download><svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg> Currículo</a>
@@ -69,12 +70,13 @@
 <main id="conteudo" tabindex="-1">
     <section class="shell hero" id="inicio" aria-labelledby="titulo-inicio">
         <div class="hero-copy">
-            <p class="eyebrow">Desenvolvedora de Software</p>
-            <h1 id="titulo-inicio">Transformando ideias em <span>soluções digitais.</span></h1>
-            <p class="hero-description">Desenvolvimento de sites profissionais, sistemas personalizados e produtos SaaS, unindo tecnologia, design, performance e experiência do usuário.</p>
+            <p class="eyebrow">Desenvolvimento de Software</p>
+            <h1 id="titulo-inicio">Soluções digitais<br>que geram resultados</h1>
+            <p class="hero-description">Desenvolvimento de sites, sistemas e produtos SaaS com foco em performance, segurança e experiência do usuário.</p>
             <div class="hero-actions">
-                <a class="btn btn-primary" href="projects.html">Conheça meus projetos <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+                <a class="btn btn-primary" href="projects.html"><svg class="icon" aria-hidden="true"><use href="#icon-send"></use></svg> Conheça meus projetos <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
             </div>
+            <ul class="hero-highlights" aria-label="Diferenciais"><li><svg class="icon" aria-hidden="true"><use href="#icon-code"></use></svg><span><strong>+ Projetos</strong>Desenvolvidos</span></li><li><svg class="icon" aria-hidden="true"><use href="#icon-layers"></use></svg><span><strong>Soluções</strong>Personalizadas</span></li><li><svg class="icon" aria-hidden="true"><use href="#icon-shield"></use></svg><span><strong>Tecnologia</strong>Segura e escalável</span></li></ul>
             <p class="availability">Disponível para oportunidades profissionais.</p>
         </div>
         <div class="hero-media">
