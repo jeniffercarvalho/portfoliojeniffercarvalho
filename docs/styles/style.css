@@ -460,12 +460,12 @@ STACK TECNOLÓGICA
 
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 300px));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     justify-content: center;
     align-items: stretch;
     gap: 24px;
 
-    max-width: 1000px;
+    max-width: 920px;
     margin: 0 auto;
 }
 
@@ -645,30 +645,152 @@ STACK TECNOLÓGICA
     transform: translateY(-2px);
 }
 
-/* =========================
-   RESPONSIVO
-========================= */
+#projetos .section-title {
+    font-size: clamp(1.8rem, 5vw, 2.4rem);
+    margin-bottom: 32px;
+}
 
-@media (max-width: 992px) {
+.project-cover {
+    position: relative;
+    isolation: isolate;
+    background: var(--cover-background);
+    color: var(--cover-ink);
+}
 
-    .projects-grid {
-        grid-template-columns: repeat(2, minmax(0, 300px));
-    }
+.project-cover::before {
+    content: "";
+    position: absolute;
+    inset: 13px;
+    border: 1px solid currentColor;
+    border-radius: 10px;
+    opacity: .25;
+}
 
+.project-cover > i {
+    display: grid;
+    place-items: center;
+    width: 76px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    font-size: 28px;
+    background: var(--cover-medallion);
+}
+
+.project-cover-luxury {
+    --cover-ink: #f8d6b8;
+    --cover-medallion: #3d252b;
+    --cover-background: repeating-radial-gradient(ellipse at 12% 100%, transparent 0 18px, #ffd3b019 19px 20px, transparent 21px 29px),
+                        linear-gradient(130deg, #542f36, #211722 72%);
+}
+
+.project-cover-imobly {
+    --cover-ink: #a7f3d0;
+    --cover-medallion: #123a37;
+    --cover-background: repeating-linear-gradient(90deg, transparent 0 31px, #8fedd01c 31px 32px),
+                        repeating-linear-gradient(0deg, transparent 0 31px, #8fedd01c 31px 32px),
+                        radial-gradient(ellipse at 58% 25%, #205b52, #102731 75%);
+}
+
+.project-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+    padding: 4px 9px;
+    border: 1px solid #8e6941;
+    border-radius: 999px;
+    background: #332518;
+    color: #ffdfa8;
+    font-size: .72rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.project-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.project-gallery-controls {
+    display: none;
+}
+
+.project-link:focus-visible,
+.project-gallery-controls button:focus-visible {
+    outline: 2px solid #bfdbfe;
+    outline-offset: 3px;
 }
 
 @media (max-width: 680px) {
-
     .projects-grid {
-        grid-template-columns: minmax(0, 320px);
-        padding: 0 15px;
+        grid-template-columns: minmax(0, 400px);
+    }
+
+    .projects-grid.is-scrollable {
+        display: flex;
+        justify-content: flex-start;
+        gap: 14px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 6px;
+    }
+
+    .is-scrollable .project-card {
+        flex: 0 0 100%;
+        min-width: 0;
+        scroll-snap-align: start;
     }
 
     .project-header {
-        height: 220px;
+        height: 172px;
     }
 
+    .project-gallery-controls:not([hidden]) {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 14px;
+    }
+
+    .project-gallery-controls button {
+        width: 44px;
+        height: 44px;
+        border: 1px solid #37578c;
+        border-radius: 50%;
+        background: var(--card);
+        color: #bfdbfe;
+        font: inherit;
+        font-size: 1.2rem;
+        cursor: pointer;
+    }
+
+    .project-gallery-controls button:disabled {
+        opacity: .45;
+        cursor: default;
+    }
 }
+
+@media (prefers-reduced-motion: reduce) {
+    #projetos,
+    #projetos .project-card {
+        animation: none;
+    }
+
+    #projetos .project-card,
+    #projetos .project-link {
+        transition: none;
+    }
+
+    #projetos .project-card:hover,
+    #projetos .project-link:hover {
+        transform: none;
+    }
+}
+
 /* =========================
 EXPERIÊNCIA
 ========================= */

@@ -128,27 +128,43 @@ if (cursor) {
 }
 
 
-/* =========================
-PROJECT SLIDER (SAFE + CLEAN)
-========================= */
+/* Navegação da galeria em telas pequenas */
+const projectGallery = document.getElementById("projectsGallery");
+const galleryControls = document.querySelector(".project-gallery-controls");
 
-const slider = document.getElementById("projectsSlider");
+if (projectGallery && galleryControls) {
+  const cards = projectGallery.querySelectorAll(".project-card");
+  const [previousButton, nextButton] = galleryControls.querySelectorAll("button");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-function slideProjects(direction) {
+  if (cards.length > 1) {
+    projectGallery.classList.add("is-scrollable");
+    galleryControls.hidden = false;
 
-  if (!slider) return;
+    function updateGalleryControls() {
+      const maxScroll = projectGallery.scrollWidth - projectGallery.clientWidth;
+      previousButton.disabled = projectGallery.scrollLeft <= 1;
+      nextButton.disabled = projectGallery.scrollLeft >= maxScroll - 1;
+    }
 
-  const card = slider.querySelector(".project-card");
+    galleryControls.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-project-step]");
+      if (!button) return;
 
-  if (!card) return;
+      const stepWidth = cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
+      const currentIndex = Math.round(projectGallery.scrollLeft / stepWidth);
+      const nextIndex = currentIndex + Number(button.dataset.projectStep);
 
-  const cardWidth = card.offsetWidth + 18;
+      projectGallery.scrollTo({
+        left: nextIndex * stepWidth,
+        behavior: reducedMotion.matches ? "instant" : "smooth"
+      });
+    });
 
-  slider.scrollBy({
-    left: direction * cardWidth,
-    behavior: "smooth"
-  });
-
+    projectGallery.addEventListener("scroll", updateGalleryControls, { passive: true });
+    window.addEventListener("resize", updateGalleryControls);
+    updateGalleryControls();
+  }
 }
 
 /* Botão Flutuante */
