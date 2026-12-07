@@ -228,3 +228,10 @@ body:has(.portfolio-sections) .header-cv { border-radius:999px; padding-inline:1
     #inicio .hero-media { position:relative; }
     #inicio .hero-media img { width:130%; max-width:none; height:100%; flex-shrink:0; object-fit:contain; object-position:center bottom; transform:translateX(-14%); }
 }
+
+/* Projetos visíveis na página inicial, com o mesmo padrão visual das demais seções. */
+.portfolio-sections #projetos { display:block; visibility:visible; opacity:1; padding-block:clamp(32px,5vw,72px); }
+#projetos .section-heading { margin-bottom:24px; }
+#projetos .project-card { visibility:visible; opacity:1; min-width:0; }
+#projetos .project-content h3 { font-size:1.22rem; line-height:1.2; color:var(--text); }
+#projetos .project-media { border-color:#245a7d; }
