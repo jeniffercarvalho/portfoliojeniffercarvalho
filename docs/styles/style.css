@@ -644,3 +644,57 @@ body {
     .hero-copy { align-self: end; }
     .availability { margin-top: 14px; }
 }
+
+/* Abertura: composição da referência aprovada, sem alterar as demais seções. */
+body:has(#inicio.hero) .site-header { background: #031221; border-color: #12426a; }
+body:has(#inicio.hero) .header-cv {
+    background: linear-gradient(#061827,#061827) padding-box, linear-gradient(110deg,#627da2,#27d9ff) border-box;
+    border: 1px solid transparent; border-radius: 12px;
+}
+body:has(#inicio.hero) .header-cv:hover { background: #123957; border-color: #32d3ff; }
+body:has(#inicio.hero) .menu-toggle { background: #041524; border-color: #164e75; border-radius: 9px; }
+body:has(#inicio.hero) .brand .icon { color: #00baf1; }
+#inicio.hero {
+    position: relative; isolation: isolate;
+    width: 100%; max-width: none; padding-inline: max(var(--page-gutter),calc((100% - 1320px)/2));
+    background: url("../images/hero-curvas.svg") center / 100% 100% no-repeat,
+        radial-gradient(ellipse at 76% 45%,#075c91 0%,#073555 26%,transparent 58%), #03182a;
+    min-height: calc(100svh - 71px);
+    gap: clamp(20px,4vw,65px);
+    padding-block: clamp(24px,5vh,64px);
+}
+#inicio .hero-media { overflow: visible; }
+#inicio .hero-media::before { background: radial-gradient(ellipse at center,#00a9ff40,transparent 69%); inset: 0; }
+#inicio .hero-media img {
+    width: auto; height: auto; max-width: 100%; max-height: min(68svh,650px);
+    mask-image: linear-gradient(to bottom,#000 0 78%,rgba(0,0,0,.85) 85%,rgba(0,0,0,.35) 94%,transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom,#000 0 78%,rgba(0,0,0,.85) 85%,rgba(0,0,0,.35) 94%,transparent 100%);
+}
+#inicio .eyebrow { color: #c7dded; letter-spacing: .17em; display: flex; align-items: center; gap: 12px; }
+#inicio .eyebrow::before, #inicio .eyebrow::after { content: ""; width: 32px; height: 2px; border-radius: 3px; background: linear-gradient(90deg,transparent,#00baff); flex: none; }
+#inicio .eyebrow::after { transform: rotate(180deg); }
+#inicio h1 { font-weight: 800; font-style: italic; color: #e7f2fc; letter-spacing: -.045em; }
+#inicio h1 span { color: #06bdea; }
+#inicio .hero-description { color: #c6dce9; }
+#inicio .hero-actions .btn-primary { background: linear-gradient(105deg,#008acb,#064ca3 52%,#0494c9); border: 1px solid #00baf3; border-radius: 100px; min-height: 52px; padding-inline: 25px; }
+#inicio .hero-actions .btn-primary:hover { background: #0879c4; }
+#inicio .availability { display: inline-flex; align-items: center; justify-content: center; width: fit-content; max-width: 100%; border: 1px solid #00c5d9; border-radius: 100px; padding: 8px 15px; color: #e6f3fc; background: #03243880; }
+#inicio .availability::before { background: #04e6b4; width: 10px; height: 10px; }
+@media (max-width: 800px) {
+    #inicio.hero { grid-template-columns: minmax(0,1fr); grid-template-rows: minmax(0,1fr) auto; min-height: calc(100svh - 61px); align-items: end; gap: 0; padding: 8px max(15px,var(--page-gutter)) 22px; background: url("../images/hero-curvas.svg") center / 100% 100% no-repeat, radial-gradient(ellipse at 50% 32%,#07699c 0%,#05344f 27%,transparent 57%),#03182a; }
+    #inicio .hero-media { grid-row: 1; align-self: end; width: 100%; }
+    #inicio .hero-media img { max-height: clamp(190px,46svh,500px); max-width: 87%; }
+    #inicio .hero-copy { text-align: center; padding: 0; align-self: end; display: flex; flex-direction: column; align-items: center; }
+    #inicio .eyebrow { justify-content: center; font-size: clamp(.62rem,2.25vw,.9rem); gap: 10px; }
+    #inicio .eyebrow::before,#inicio .eyebrow::after { width: clamp(16px,6vw,35px); }
+    #inicio h1 { max-width: 22ch; margin: 8px auto 0; font-size: clamp(1.75rem,6.7vw,3.4rem); line-height: 1.1; }
+    #inicio .hero-description { margin-top: 12px; max-width: 45ch; font-size: clamp(.87rem,3.15vw,1.08rem); line-height: 1.48; }
+    #inicio .hero-actions { margin: 17px auto 0; width: min(100%,290px); justify-content:center; }
+    #inicio .hero-actions .btn-primary { width: 100%; min-height: 46px; font-size: .95rem; }
+    #inicio .availability { margin: 17px auto 0; font-size: clamp(.66rem,2.65vw,.9rem); padding: 8px 12px; white-space: normal; }
+}
+@media (max-width: 800px) and (max-height: 670px) {
+    #inicio.hero { padding-bottom: 14px; }
+    #inicio .hero-media img { max-height: 36svh; }
+    #inicio .hero-actions, #inicio .availability { margin-top: 10px; }
+}
