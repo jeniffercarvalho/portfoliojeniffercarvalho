@@ -222,3 +222,9 @@ body:has(.portfolio-sections) .header-cv { border-radius:999px; padding-inline:1
     #inicio .hero-media img { transform:none; width:100%; max-width:100%; height:100%; object-fit:contain; object-position:center bottom; }
     #inicio .hero-actions { margin-top:4px; }
 }
+
+/* Mobile: ampliar retrato a partir da base, sem deslocar os demais elementos. */
+@media (max-width:800px) {
+    #inicio .hero-media { position:relative; }
+    #inicio .hero-media img { width:130%; max-width:none; height:100%; flex-shrink:0; object-fit:contain; object-position:center bottom; transform:translateX(-9%); }
+}
