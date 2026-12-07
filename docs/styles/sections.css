@@ -235,3 +235,13 @@ body:has(.portfolio-sections) .header-cv { border-radius:999px; padding-inline:1
 #projetos .project-card { visibility:visible; opacity:1; min-width:0; }
 #projetos .project-content h3 { font-size:1.22rem; line-height:1.2; color:var(--text); }
 #projetos .project-media { border-color:#245a7d; }
+
+/* Formação e foco: blocos compactos, subordinados à apresentação. */
+.portfolio-sections .qualification-grid { gap:12px; padding-block:8px 24px; align-items:start; }
+.portfolio-sections .qualification-grid .profile-surface { min-height:0; padding:12px 14px; border-radius:9px; background:#071c2c; }
+.portfolio-sections .qualification-grid h2 { font-size:.95rem; gap:7px; margin:0 0 5px; }
+.portfolio-sections .qualification-grid h2 .icon { width:19px; height:19px; }
+.portfolio-sections .qualification-grid h3 { font-size:.86rem; margin:0 0 3px; line-height:1.35; }
+.portfolio-sections .qualification-grid p { font-size:.83rem; margin:0; line-height:1.4; }
+.portfolio-sections .qualification-grid .education-status { font-size:.72rem; padding:2px 7px; margin-top:5px; }
+@media(max-width:760px){ .portfolio-sections .qualification-grid { gap:8px; } }
