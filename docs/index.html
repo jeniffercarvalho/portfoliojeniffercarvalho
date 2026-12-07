@@ -18,7 +18,7 @@
     <meta property="og:image:alt" content="Jeniffer Carvalho, desenvolvedora de software e fundadora da SD Soluções Digitais">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="images/portfolio-icon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles/style.css?v=20261207-projetos">
+    <link rel="stylesheet" href="styles/style.css?v=20261207-sobre">
     <script defer src="js/script.js?v=20261207-projetos"></script>
 </head>
 <body>
@@ -51,9 +51,9 @@
         </a>
         <nav class="site-nav" id="menu-principal" aria-label="Navegação principal">
             <a href="#inicio" aria-current="location">Início</a>
+            <a href="#sobre">Sobre</a>
             <a href="projects.html">Projetos</a>
             <a href="#servicos">Serviços</a>
-            <a href="#sobre">Sobre</a>
             <a href="#experiencia">Experiência</a>
             <a href="#contato">Contato</a>
         </nav>
@@ -82,7 +82,7 @@
     </section>
 
     <section class="shell services" id="servicos" aria-labelledby="titulo-servicos" data-reveal>
-        <h2 class="sr-only" id="titulo-servicos">Soluções que desenvolvo</h2>
+        <h2 class="sr-only services-title" id="titulo-servicos">Soluções que desenvolvo</h2>
         <ul class="services-list">
             <li><svg class="icon" aria-hidden="true"><use href="#icon-monitor"></use></svg><span>Sites institucionais</span></li>
             <li><svg class="icon" aria-hidden="true"><use href="#icon-layers"></use></svg><span>Landing pages</span></li>
@@ -93,21 +93,24 @@
         </ul>
     </section>
 
-    <div class="shell profile-grid">
-        <div class="profile-overview">
-            <section class="profile-surface profile-about" id="sobre" aria-labelledby="titulo-sobre" data-reveal>
-                <h2 id="titulo-sobre"><svg class="icon" aria-hidden="true"><use href="#icon-person"></use></svg> Sobre mim</h2>
-                <p>Sou desenvolvedora de software e fundadora da <strong>SD Soluções Digitais</strong>. Desenvolvo sites, sistemas personalizados e produtos digitais para organizar processos e automatizar tarefas.</p>
-                <p>Minha atuação une desenvolvimento de software e experiência do usuário, com foco em soluções funcionais, seguras e adaptadas a diferentes segmentos.</p>
-            </section>
-
-            <section class="profile-surface profile-education" id="formacao" aria-labelledby="titulo-formacao" data-reveal>
-                <h2 id="titulo-formacao"><svg class="icon" aria-hidden="true"><use href="#icon-book"></use></svg> Formação</h2>
-                <h3>Análise e Desenvolvimento de Sistemas (ADS)</h3>
-                <p>Gran Faculdade</p>
-                <span class="education-status">Em formação</span>
-            </section>
+    <section class="shell about-section" id="sobre" aria-labelledby="titulo-sobre" data-reveal>
+        <div class="about-visual">
+            <img src="images/desenvolvedora-transparente.png" width="640" height="640" alt="Ilustração de uma desenvolvedora programando" loading="lazy" decoding="async">
         </div>
+        <div class="about-copy">
+            <h2 id="titulo-sobre"><svg class="icon" aria-hidden="true"><use href="#icon-person"></use></svg> Sobre mim</h2>
+            <p>Sou desenvolvedora de software e fundadora da <strong>SD Soluções Digitais</strong>. Desenvolvo sites, sistemas personalizados e produtos digitais para organizar processos e automatizar tarefas.</p>
+            <p>Minha atuação une desenvolvimento de software e experiência do usuário, com foco em soluções funcionais, seguras e adaptadas a diferentes segmentos.</p>
+        </div>
+    </section>
+
+    <div class="shell profile-grid">
+        <section class="profile-surface profile-education" id="formacao" aria-labelledby="titulo-formacao" data-reveal>
+            <h2 id="titulo-formacao"><svg class="icon" aria-hidden="true"><use href="#icon-book"></use></svg> Formação</h2>
+            <h3>Análise e Desenvolvimento de Sistemas (ADS)</h3>
+            <p>Gran Faculdade</p>
+            <span class="education-status">Em formação</span>
+        </section>
 
         <section class="profile-surface profile-experience" id="experiencia" aria-labelledby="titulo-experiencia" data-reveal>
             <h2 id="titulo-experiencia"><svg class="icon" aria-hidden="true"><use href="#icon-brief"></use></svg> Experiência</h2>
@@ -211,9 +214,9 @@
             <span><strong>Jeniffer Carvalho</strong><small>Desenvolvedora de Software · SD Soluções Digitais</small></span>
         </a>
         <nav class="footer-nav" aria-label="Navegação do rodapé">
+            <a href="#sobre">Sobre</a>
             <a href="projects.html">Projetos</a>
             <a href="#servicos">Serviços</a>
-            <a href="#sobre">Sobre</a>
             <a href="#skills">Tecnologias</a>
             <a href="#contato">Contato</a>
             <a href="https://github.com/jeniffercarvalho" target="_blank" rel="noopener noreferrer">GitHub</a>
