@@ -122,8 +122,8 @@ body:has(.portfolio-sections) .header-cv { border-radius:999px; padding-inline:1
     body:has(.portfolio-sections) .header-cv { padding-inline:8px; border-radius:12px; border-color:#19d5ee; }
     #inicio.hero {
         grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
-        grid-template-rows:auto auto auto minmax(max-content,1fr);
-        align-content:start; align-items:center;
+        grid-template-rows:auto auto auto auto;
+        align-content:space-evenly; align-items:center;
         min-height:calc(100svh - 61px);
         gap:clamp(13px,4vw,28px) 0;
         padding:4px clamp(12px,5.8vw,36px) clamp(23px,6vw,46px);
@@ -180,7 +180,7 @@ body:has(.portfolio-sections) .header-cv { border-radius:999px; padding-inline:1
     #inicio .hero-highlights li { flex-direction:column; gap:7px; padding:0 3px; font-size:clamp(.72rem,3.05vw,1.15rem); text-align:center; color:#e4f0f9; }
     #inicio .hero-highlights li:first-child, #inicio .hero-highlights li:last-child { padding-inline:3px; }
     #inicio .hero-highlights .icon { width:clamp(25px,7vw,48px); height:clamp(25px,7vw,48px); color:#13d9f3; }
-    #inicio .availability { grid-column:1/-1; grid-row:4; align-self:end; margin:0 auto; padding:7px 11px; font-size:clamp(.7rem,3.03vw,1.05rem); text-align:center; white-space:normal; border:1px solid #2b587a; border-radius:999px; color:#edf7ff; background:#031321d9; }
+    #inicio .availability { grid-column:1/-1; grid-row:4; align-self:center; margin:0 auto; padding:7px 11px; font-size:clamp(.7rem,3.03vw,1.05rem); text-align:center; white-space:normal; border:1px solid #2b587a; border-radius:999px; color:#edf7ff; background:#031321d9; }
     #inicio .availability::before { background:#61efa6; box-shadow:0 0 12px #61efa655; }
 }
 @media (max-width:350px) {
