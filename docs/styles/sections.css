@@ -256,3 +256,10 @@ body:has(.portfolio-sections) .header-cv { border-radius:999px; padding-inline:1
  #projetos .project-card:hover .project-media img { transform:scale(1.045); }
 }
 @media(prefers-reduced-motion:reduce){ #projetos .project-card,#projetos .project-media,#projetos .project-media img { transition:none; } }
+
+/* Qualificações integradas à coluna de apresentação. */
+.portfolio-sections .about-copy .qualification-grid { width:100%; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; padding:12px 0 0; margin:0; align-items:stretch; }
+.portfolio-sections .about-copy .qualification-grid .profile-surface { padding:8px 10px; background:transparent; border:0; border-left:2px solid var(--edge); border-radius:0; }
+.portfolio-sections .about-copy .qualification-grid h2 { font-size:.9rem; margin:0 0 5px; }
+.portfolio-sections .about-copy .qualification-grid p { font-size:.83rem; line-height:1.4; margin:0; }
+@media(max-width:480px){ .portfolio-sections .about-copy .qualification-grid { grid-template-columns:1fr; gap:8px; } }
