@@ -101,7 +101,17 @@ body:has(.portfolio-sections) .header-cv { border-radius:999px; padding-inline:1
 #inicio .hero-media { align-self:center; }
 #inicio .hero-media img { max-height:min(67svh,620px); }
 
-@media(min-width:801px){#inicio .hero-intro{display:contents;}}
+/* Desktop: aproxima o retrato da apresentação sem alterar o mobile. */
+@media (min-width:801px) {
+    #inicio.hero {
+        padding-inline:max(clamp(20px,2.4vw,40px),calc((100% - 1600px)/2));
+        grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+        gap:clamp(8px,1.2vw,20px);
+    }
+    #inicio .hero-intro { display:contents; }
+    #inicio .hero-media { justify-self:start; place-items:center start; }
+    #inicio .hero-media img { justify-self:start; transform:none; }
+}
 
 /* Mobile — referência visual: foto ampla, hierarquia forte e ações compactas. */
 @media (max-width:800px) {
