@@ -243,6 +243,32 @@ h2 { font-size: clamp(1.55rem, 2.8vw, 2.2rem); font-weight: 730; letter-spacing:
 .footer-nav a { display: inline-flex; align-items: center; min-height: 34px; transition: color 180ms; }
 .footer-nav a:hover { color: var(--accent); }
 
+@media (min-width: 1024px) {
+    .shell { width: min(1400px, calc(100% - clamp(72px, 7vw, 128px))); }
+    .header-inner { min-height: 76px; }
+    .site-nav { gap: clamp(20px, 2.1vw, 34px); }
+    .site-nav a { font-size: .94rem; }
+
+    .hero {
+        gap: clamp(36px, 4.5vw, 76px);
+        padding-block: clamp(48px, 5.3vw, 86px) 34px;
+    }
+    .hero h1 { font-size: clamp(3.1rem, 4.45vw, 4.5rem); }
+    .hero-description { font-size: clamp(1.05rem, 1.28vw, 1.2rem); max-width: 52ch; }
+    .hero-media { aspect-ratio: 1.48; }
+    .hero-media img { width: min(86%, 520px); }
+
+    .services-list li { min-height: 102px; font-size: .92rem; }
+    .section { padding-block-start: clamp(58px, 5.2vw, 84px); }
+    h2 { font-size: clamp(1.9rem, 2.65vw, 2.65rem); }
+
+    .project-grid, .profile-overview, .profile-grid { gap: clamp(23px, 2vw, 32px); }
+    .project-content { padding: clamp(20px, 1.9vw, 27px); }
+    .project-content h3 { font-size: clamp(1.3rem, 1.45vw, 1.55rem); }
+    .project-description { font-size: .96rem; }
+    .footer-inner { padding-block: 22px 25px; }
+}
+
 @media (max-width: 940px) {
     .header-inner { gap: 14px; }
     .hero { gap: 22px; }
