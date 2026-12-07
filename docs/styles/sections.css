@@ -206,3 +206,7 @@ body:has(.portfolio-sections) .header-cv { border-radius:999px; padding-inline:1
     #inicio .availability { align-self:end; }
     #inicio.hero::before { top:-43%; opacity:.48; }
 }
+
+@media (max-width:800px) {
+    #inicio .hero-actions { justify-self:start; margin-inline:0 auto; justify-content:flex-start; }
+}
