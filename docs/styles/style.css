@@ -465,7 +465,7 @@ STACK TECNOLÓGICA
     align-items: stretch;
     gap: 24px;
 
-    max-width: 920px;
+    max-width: 1080px;
     margin: 0 auto;
 }
 
@@ -723,6 +723,20 @@ STACK TECNOLÓGICA
 .project-gallery-controls button:focus-visible {
     outline: 2px solid #bfdbfe;
     outline-offset: 3px;
+}
+
+@media (min-width: 920px) {
+    .projects-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 681px) and (max-width: 919px) {
+    .projects-grid > .project-card:last-child {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: calc((100% - 24px) / 2);
+    }
 }
 
 @media (max-width: 680px) {
