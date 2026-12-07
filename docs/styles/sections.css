@@ -136,9 +136,9 @@ body:has(.portfolio-sections) .header-cv { border-radius:999px; padding-inline:1
     }
 }
 
-/* Retrato mobile: enquadramento ampliado, próximo à navegação. */
+/* Retrato mobile: enquadramento intermediário, preservando tronco e braços. */
 @media (max-width:800px) {
-    #inicio.hero { padding-top:0; }
+    #inicio.hero { padding-top:4px; }
     #inicio .hero-media { align-self:start; height:clamp(190px,38svh,360px); }
-    #inicio .hero-media img { width:100%; max-width:100%; max-height:none; height:auto; align-self:start; transform:translateY(-12px) scale(1.08); transform-origin:50% 0; }
+    #inicio .hero-media img { width:auto; max-width:90%; max-height:100%; height:100%; object-fit:contain; align-self:start; transform:scale(1.12); transform-origin:50% 0; }
 }
