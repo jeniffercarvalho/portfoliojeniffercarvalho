@@ -131,7 +131,7 @@ body:has(.portfolio-sections) .header-cv { border-radius:999px; padding-inline:1
         mask-image:linear-gradient(to bottom,#000 0 79%,transparent 100%);
     }
     #inicio .hero-media img {
-        transform:scale(1.23);
-        transform-origin:50% 9%;
+        transform:translateY(-8px) scale(1.42);
+        transform-origin:50% 5%;
     }
 }
