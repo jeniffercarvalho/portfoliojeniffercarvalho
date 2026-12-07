@@ -620,3 +620,25 @@ body {
 /* Currículo permanece acessível no cabeçalho, sem duplicidade na abertura. */
 .hero-actions a[download] { display: none; }
 @media (max-width: 600px) { .hero-actions { width: min(100%, 280px); } }
+
+/* Abertura mobile: primeira seção ocupa a área visível abaixo do cabeçalho. */
+@media (max-width: 600px) {
+    .hero {
+        min-height: calc(100vh - 61px);
+        min-height: calc(100svh - 61px);
+        grid-template-rows: minmax(0, 1fr) auto;
+        align-items: end;
+        gap: clamp(12px, 2.5svh, 24px);
+        padding-block: 12px max(24px, env(safe-area-inset-bottom));
+    }
+    .hero-media { align-self: center; }
+    .hero-media img {
+        width: auto;
+        max-width: min(74vw, 300px);
+        max-height: 43vh;
+        max-height: 43svh;
+        object-fit: contain;
+    }
+    .hero-copy { align-self: end; }
+    .availability { margin-top: 14px; }
+}
