@@ -245,3 +245,14 @@ body:has(.portfolio-sections) .header-cv { border-radius:999px; padding-inline:1
 .portfolio-sections .qualification-grid p { font-size:.83rem; margin:0; line-height:1.4; }
 .portfolio-sections .qualification-grid .education-status { font-size:.72rem; padding:2px 7px; margin-top:5px; }
 @media(max-width:760px){ .portfolio-sections .qualification-grid { gap:8px; } }
+
+/* Interações dos projetos: movimento suave sem deslocar o layout. */
+#projetos .project-card { transition:transform 280ms ease; }
+#projetos .project-media { transition:border-color 280ms ease,box-shadow 280ms ease; }
+#projetos .project-media img { transition:transform 450ms cubic-bezier(.22,1,.36,1); }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+ #projetos .project-card:hover { transform:translateY(-6px); }
+ #projetos .project-card:hover .project-media { border-color:#40d9f5; box-shadow:0 8px 24px #00b9ff22; }
+ #projetos .project-card:hover .project-media img { transform:scale(1.045); }
+}
+@media(prefers-reduced-motion:reduce){ #projetos .project-card,#projetos .project-media,#projetos .project-media img { transition:none; } }
