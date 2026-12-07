@@ -20,6 +20,8 @@
     <link rel="icon" href="images/portfolio-icon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles/style.css?v=20261207-abertura-azul">
     <script defer src="js/script.js?v=20261207-abertura"></script>
+    <link rel="stylesheet" href="styles/sections.css?v=1">
+    <script defer src="js/sections.js?v=1"></script>
 </head>
 <body>
 <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -80,31 +82,31 @@
         </div>
     </section>
 
+    <div class="portfolio-sections">
     <section class="shell services" id="servicos" aria-labelledby="titulo-servicos" data-reveal>
-        <h2 class="sr-only services-title" id="titulo-servicos">Soluções que desenvolvo</h2>
-        <p class="services-intro">Tecnologia aplicada às necessidades de cada negócio.</p>
+        <div class="solutions-heading"><div><p class="section-kicker">Soluções</p><h2 id="titulo-servicos">O que eu desenvolvo</h2></div><p class="services-intro">Tecnologia aplicada às necessidades de cada negócio.</p></div>
         <ul class="services-list">
-            <li><svg class="icon" aria-hidden="true"><use href="#icon-monitor"></use></svg><span>Sites institucionais</span></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#icon-layers"></use></svg><span>Landing pages</span></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#icon-code"></use></svg><span>Sistemas personalizados</span></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#icon-chart"></use></svg><span>Sistemas de gestão</span></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg><span>Sistemas de agendamento</span></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#icon-box"></use></svg><span>Produtos SaaS</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#icon-monitor"></use></svg><span>Sites institucionais</span><p>Presença digital profissional.</p></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#icon-layers"></use></svg><span>Landing pages</span><p>Páginas estratégicas com alta conversão.</p></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#icon-code"></use></svg><span>Sistemas personalizados</span><p>Soluções sob medida para o seu processo.</p></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#icon-chart"></use></svg><span>Sistemas de gestão</span><p>Organização, controle e produtividade.</p></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg><span>Sistemas de agendamento</span><p>Gestão de horários de forma simples.</p></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#icon-box"></use></svg><span>Produtos SaaS</span><p>Soluções escaláveis com acesso online.</p></li>
         </ul>
     </section>
 
     <section class="shell about-section" id="sobre" aria-labelledby="titulo-sobre" data-reveal>
         <div class="about-visual">
-            <img src="images/desenvolvedora-transparente.png" width="640" height="640" alt="Ilustração de uma desenvolvedora programando" loading="lazy" decoding="async">
+            <img src="images/sobre-digital.webp" width="398" height="192" alt="Notebook em um ambiente de desenvolvimento de software" loading="lazy" decoding="async">
         </div>
         <div class="about-copy">
-            <h2 id="titulo-sobre"><svg class="icon" aria-hidden="true"><use href="#icon-person"></use></svg> Sobre mim</h2>
+            <p class="section-kicker">Sobre mim</p><h2 id="titulo-sobre">Quem sou eu</h2>
             <p>Sou desenvolvedora de software e fundadora da <strong>SD Soluções Digitais</strong>. Desenvolvo sites, sistemas personalizados e produtos digitais para organizar processos e automatizar tarefas.</p>
             <p>Minha atuação une desenvolvimento de software e experiência do usuário, com foco em soluções funcionais, seguras e adaptadas a diferentes segmentos.</p>
         </div>
     </section>
 
-    <div class="shell profile-grid">
+    <div class="shell qualification-grid">
         <section class="profile-surface profile-education" id="formacao" aria-labelledby="titulo-formacao" data-reveal>
             <h2 id="titulo-formacao"><svg class="icon" aria-hidden="true"><use href="#icon-book"></use></svg> Formação</h2>
             <h3>Análise e Desenvolvimento de Sistemas (ADS)</h3>
@@ -112,9 +114,19 @@
             <span class="education-status">Em formação</span>
         </section>
 
+        <section class="profile-surface focus-area" data-reveal>
+            <h2><svg class="icon" aria-hidden="true"><use href="#icon-code"></use></svg> Foco de atuação</h2>
+            <p>Desenvolvimento de sistemas, UX/UI, performance e soluções escaláveis.</p>
+        </section>
+    </div>
+    <div class="shell journey-grid">
         <section class="profile-surface profile-experience" id="experiencia" aria-labelledby="titulo-experiencia" data-reveal>
-            <h2 id="titulo-experiencia"><svg class="icon" aria-hidden="true"><use href="#icon-brief"></use></svg> Experiência</h2>
+            <p class="section-kicker">Experiência</p><h2 id="titulo-experiencia">Minha jornada profissional</h2>
             <div class="experience-grid">
+                <article class="experience-entry">
+                    <h3>SD Soluções Digitais <span class="current-role">Atual</span></h3>
+                    <p>Projetos próprios, soluções digitais e desenvolvimento de produtos SaaS.</p>
+                </article>
                 <article class="experience-entry">
                     <h3>R11 Comércio de Peças</h3>
                     <p class="experience-period">2018–2022</p>
@@ -123,17 +135,11 @@
                         <li><strong>Administrativo</strong> · Controle de documentos, atendimento ao cliente e suporte operacional.</li>
                     </ul>
                 </article>
-                <article class="experience-entry">
-                    <h3>SD Soluções Digitais</h3>
-                    <p>Projetos próprios, soluções digitais e desenvolvimento de produtos SaaS.</p>
-                </article>
             </div>
         </section>
 
-    </div>
-
-    <section class="shell profile-tech" id="skills" aria-labelledby="titulo-skills" data-reveal>
-        <h2 id="titulo-skills"><svg class="icon" aria-hidden="true"><use href="#icon-code"></use></svg> Tecnologias</h2>
+    <section class="profile-tech" id="skills" aria-labelledby="titulo-skills" data-reveal>
+        <p class="section-kicker">Tecnologias</p><h2 id="titulo-skills">Ferramentas e tecnologias</h2>
         <div class="tech-groups">
             <div class="tech-group">
                 <h3>Frontend</h3>
@@ -179,6 +185,7 @@
         </div>
     </section>
 
+    </div>
     <section class="shell section contact" id="contato" aria-labelledby="titulo-contato" data-reveal>
         <div class="contact-panel">
             <div class="contact-copy">
@@ -190,12 +197,13 @@
             </div>
             <ul class="contact-links">
                 <li><a class="btn btn-small" href="https://wa.me/5521994267733" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-chat"></use></svg> WhatsApp</a></li>
-                <li><a class="btn btn-small" href="https://www.linkedin.com/in/jeniffercarvalho/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-                <li><a class="btn btn-small" href="https://github.com/jeniffercarvalho" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                <li><a class="btn btn-small" href="https://www.linkedin.com/in/jeniffercarvalho/" target="_blank" rel="noopener noreferrer"><span class="social-mark" aria-hidden="true">in</span> LinkedIn</a></li>
+                <li><a class="btn btn-small" href="https://github.com/jeniffercarvalho" target="_blank" rel="noopener noreferrer"><img class="social-icon" src="images/tech/github.svg" alt="" width="20" height="20"> GitHub</a></li>
                 <li class="contact-email"><a class="btn btn-small" href="mailto:jeni.silva.sj@gmail.com"><svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg> jeni.silva.sj@gmail.com</a></li>
             </ul>
         </div>
     </section>
+    </div>
 </main>
 
 <footer class="site-footer">

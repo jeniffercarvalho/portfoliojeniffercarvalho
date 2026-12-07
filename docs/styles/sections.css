@@ -1,0 +1,61 @@
+/* Visual system restricted to content below the approved hero. */
+.portfolio-sections { --panel: #082239; --edge: #245a7d; --accent: #40d9f5; --text: #f3f8ff; --muted: #c5d9e8; position: relative; isolation: isolate; background: radial-gradient(ellipse at 95% 5%,#06334e 0,transparent 28%),radial-gradient(ellipse at 2% 45%,#082e4a 0,transparent 34%),#031321; color: var(--text); overflow: clip; }
+.portfolio-sections .shell { width: min(1320px,calc(100% - clamp(32px,8vw,100px))); }
+.portfolio-sections::before,.portfolio-sections::after { content:""; position:absolute; pointer-events:none; z-index:-1; width: min(60vw,680px); height: 260px; border-radius: 50%; border-top: 1px solid #19bff0; box-shadow: 0 -14px 50px -22px #00b9ff; transform: rotate(-25deg); opacity:.6; }
+.portfolio-sections::before { right:-20%; top:60px; }
+.portfolio-sections::after { right:-18%; top:46%; }
+.portfolio-sections h2 { font-size:clamp(1.55rem,2.7vw,2.45rem); line-height:1.15; }
+.portfolio-sections .section-kicker { color:var(--accent); text-transform:uppercase; letter-spacing:.19em; font-weight:750; font-size:.7rem; line-height:1.4; margin-bottom:6px; }
+.portfolio-sections .services { padding-block:clamp(30px,5vw,62px) 26px; }
+.solutions-heading { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:28px; }
+.solutions-heading .services-intro { display:block; border-left:1px solid #2688ba; padding-left:25px; color:var(--muted); max-width:38ch; font-size:1rem; }
+.portfolio-sections .services-list { grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; margin-top:24px; }
+.portfolio-sections .services-list li { border:1px solid var(--edge); border-radius:14px; background:linear-gradient(150deg,#0a283d,#041523); padding:16px 8px; gap:9px; min-height:155px; align-content:start; transition:transform 220ms var(--ease),border-color 220ms,background 220ms; }
+.portfolio-sections .services-list li span { color:var(--text); font-size:clamp(.86rem,1.2vw,1.05rem); font-weight:700; max-width:none; text-wrap:balance; }
+.portfolio-sections .services-list li p { color:var(--muted); font-weight:400; font-size:.82rem; line-height:1.4; }
+.portfolio-sections .services-list .icon { width:34px; height:34px; }
+.portfolio-sections .about-section { grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr); gap:clamp(22px,4vw,54px); padding-block:22px; }
+.portfolio-sections .about-visual { width:100%; max-width:none; overflow:hidden; border-radius:34px 22px 24px 22px; border:1px solid #28b5dc; box-shadow:0 0 26px #007bc033; }
+.portfolio-sections .about-visual img { width:100%; height:auto; mask-image:none; aspect-ratio:398/192; object-fit:cover; }
+.portfolio-sections .about-copy h2 { margin-bottom:10px; }
+.portfolio-sections .about-copy p:not(.section-kicker) { max-width:none; line-height:1.55; }
+.qualification-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; padding-bottom:24px; }
+.qualification-grid section { padding:15px 18px; background:linear-gradient(125deg,#0b2b44,#081c2d); border:1px solid var(--edge); border-radius:14px; }
+.qualification-grid h2 { display:flex; align-items:center; gap:10px; font-size:1rem; margin-bottom:6px; }
+.qualification-grid h2 .icon { color:var(--accent); width:30px; height:30px; }
+.qualification-grid h3 { font-size:.95rem; font-weight:600; }
+.qualification-grid p { font-size:.9rem; }
+.qualification-grid .education-status { margin-top:0; }
+.journey-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px; border-top:1px solid var(--edge); padding-top:24px; }
+.journey-grid h2 { margin-bottom:16px; font-size:clamp(1.35rem,2vw,1.9rem); }
+.journey-grid .profile-tech { margin:0; padding:0 0 0 24px; border:0; border-left:1px solid var(--edge); background:none; box-shadow:none; clip-path:none; }
+.journey-grid .experience-grid { position:relative; padding-left:26px; gap:10px; }
+.journey-grid .experience-grid::before { content:""; position:absolute; left:9px; top:13px; bottom:12px; width:2px; background:linear-gradient(#29d7f9,#10436a); transform-origin:top; }
+.journey-grid .experience-entry { position:relative; border:1px solid var(--edge); background:linear-gradient(130deg,#0b2a42,#061b2d); border-radius:12px; padding:13px 15px; min-width:0; }
+.journey-grid .experience-entry::before { content:""; position:absolute; left:-23px; top:15px; width:11px; height:11px; border-radius:50%; background:#26d4f9; box-shadow:0 0 0 4px #125774,0 0 14px #1ed2fa; }
+.journey-grid .experience-entry h3 { font-size:1rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; }
+.current-role { color:#5ae6ff; background:#0a4264; border-radius:5px; padding:2px 8px; font-size:.75rem; }
+.journey-grid .experience-entry p,.journey-grid .experience-entry li { font-size:.88rem; line-height:1.45; }
+.journey-grid .tech-group { grid-template-columns:1fr; gap:6px; padding-block:10px; }
+.journey-grid .tech-group h3 { font-size:.83rem; }
+.journey-grid .tech-list { gap:5px 14px; }
+.journey-grid .tech-list li { font-size:.82rem; gap:6px; min-height:30px; }
+.journey-grid .tech-list img { width:23px; height:23px; }
+.portfolio-sections .contact { padding-block:30px; }
+.portfolio-sections .contact-panel { padding:clamp(18px,3vw,32px); border:1px solid #247da8; border-radius:22px; background:radial-gradient(ellipse at 0 100%,#0b4264,transparent 55%),linear-gradient(115deg,#092940,#031421); display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr); gap:14px 22px; }
+.portfolio-sections .contact-copy { display:contents; }
+.portfolio-sections .contact-copy > .icon { display:none; }
+.portfolio-sections .contact-copy > div { display:contents; }
+.portfolio-sections .contact h2 { grid-row:1/3; align-self:center; font-size:clamp(1.5rem,2.7vw,2.25rem); max-width:15ch; }
+.portfolio-sections .contact p { margin:0; }
+.portfolio-sections .contact-links { grid-column:2; display:flex; flex-wrap:wrap; gap:8px; }
+.portfolio-sections .contact-links .btn { border-color:#49c9ed; background:#071b2b; min-height:44px; border-radius:9px; transition:transform 180ms,background 180ms; }
+.portfolio-sections .contact-links li:first-child .btn { background:#24cdeb; color:#031321; }
+.social-mark { font-weight:800; font-size:1.2rem; color:#7bdbf5; }
+.social-icon { filter:brightness(0) invert(1); flex:none; }
+body:has(.portfolio-sections) .site-footer { background:#031321; border-top:1px solid #174661; }
+@media (hover:hover) { .portfolio-sections .services-list li:hover { transform:translateY(-4px); border-color:#42dafa; background:#0a2e46; } .portfolio-sections .contact-links .btn:hover { transform:translateY(-2px); background:#124361; } .portfolio-sections .contact-links li:first-child .btn:hover { background:#78e9ff; } }
+@media (max-width:1050px) { .portfolio-sections .services-list { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (max-width:760px) { .solutions-heading,.portfolio-sections .about-section,.journey-grid,.qualification-grid,.portfolio-sections .contact-panel { grid-template-columns:minmax(0,1fr); } .solutions-heading { gap:8px; } .solutions-heading .services-intro { border:0; padding:0; } .portfolio-sections .about-visual { max-width:500px; } .journey-grid .profile-tech { border-left:0; border-top:1px solid var(--edge); padding:22px 0 0; } .portfolio-sections .contact h2 { grid-row:auto; max-width:none; } .portfolio-sections .contact-links { grid-column:1; } .qualification-grid { gap:12px; } }
+@media (max-width:480px) { .portfolio-sections .services-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } .portfolio-sections .services-list li { min-height:145px; } .portfolio-sections .contact-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); } .portfolio-sections .contact-links .btn { width:100%; } .portfolio-sections .contact-links .icon { display:inline-block!important; } .portfolio-sections .contact-email { grid-column:1/-1; } }
+@media (prefers-reduced-motion:no-preference) { .journey-grid .experience-grid.timeline-reveal::before { animation:timeline-grow 800ms var(--ease) both; } @keyframes timeline-grow { from { transform:scaleY(0); } to { transform:scaleY(1); } } }
