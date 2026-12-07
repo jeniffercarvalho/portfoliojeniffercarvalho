@@ -616,3 +616,7 @@ body {
     .hero-media img { width: min(44vw, 155px); }
     .hero { gap: 6px; padding-top: 4px; }
 }
+
+/* Currículo permanece acessível no cabeçalho, sem duplicidade na abertura. */
+.hero-actions a[download] { display: none; }
+@media (max-width: 600px) { .hero-actions { width: min(100%, 280px); } }
