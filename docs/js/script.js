@@ -1,201 +1,149 @@
+const year = document.querySelector('#ano-atual');
+if (year) year.textContent = new Date().getFullYear();
 
-/* =========================================
-PORTFÓLIO - SCRIPT SENIOR CLEAN
-========================================= */
+const header = document.querySelector('.site-header');
+const menu = document.querySelector('#menu-principal');
+const toggle = document.querySelector('.menu-toggle');
+const mobile = window.matchMedia('(max-width: 800px)');
+const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-/* =========================
-MENU ACTIVE ON SCROLL (OTIMIZADO)
-========================= */
+let closeTimer;
 
-const sections = document.querySelectorAll("section");
-const navLinks = document.querySelectorAll(".navbar a");
+function setMenu(open, { immediate = false, restoreFocus = false } = {}) {
+    window.clearTimeout(closeTimer);
+    menu.removeAttribute('data-closing');
+    toggle.setAttribute('aria-expanded', String(open));
 
-window.addEventListener("scroll", () => {
-  let current = "";
-
-  sections.forEach((section) => {
-    const sectionTop = section.offsetTop - 200;
-
-    if (window.scrollY >= sectionTop) {
-      current = section.getAttribute("id");
+    if (open || !mobile.matches) {
+        menu.hidden = false;
+        menu.inert = false;
+        return;
     }
-  });
 
-  navLinks.forEach((link) => {
-    link.classList.remove("active");
+    if (restoreFocus) toggle.focus();
+    menu.inert = true;
 
-    if (link.getAttribute("href").includes(current)) {
-      link.classList.add("active");
+    if (immediate || motion.matches || menu.hidden) {
+        menu.hidden = true;
+        return;
     }
-  });
+
+    menu.setAttribute('data-closing', '');
+    closeTimer = window.setTimeout(() => {
+        menu.hidden = true;
+        menu.removeAttribute('data-closing');
+    }, 180);
+}
+
+function syncViewport() {
+    if (mobile.matches && menu.contains(document.activeElement)) {
+        toggle.hidden = false;
+        toggle.focus();
+    }
+    toggle.hidden = !mobile.matches;
+    setMenu(false, { immediate: true });
+}
+
+header.dataset.menuReady = '';
+mobile.addEventListener('change', syncViewport);
+syncViewport();
+
+toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    setMenu(open, { restoreFocus: !open });
 });
 
-
-/* =========================
-HEADER SCROLL EFFECT (CLEAN)
-========================= */
-
-const header = document.querySelector(".header");
-
-window.addEventListener("scroll", () => {
-  if (!header) return;
-  header.classList.toggle("header-scrolled", window.scrollY > 50);
+header.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setMenu(false, { restoreFocus: true });
+    }
 });
 
-
-/* =========================
-SCROLL REVEAL (SENIOR - INTERSECTION OBSERVER)
-========================= */
-
-const revealElements = document.querySelectorAll(
-  ".hero-left, .hero-right, .about-content, .skills-box, .project-card, .featured-project, .contact-card"
+const links = Array.from(menu.querySelectorAll('a[href^="#"]'));
+const sections = links.map(link => ({ link, section: document.getElementById(link.hash.slice(1)) }));
+sections.sort((first, second) =>
+    first.section.compareDocumentPosition(second.section) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1
 );
 
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("reveal-active");
+menu.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || !mobile.matches) return;
+    const section = document.getElementById(link.hash.slice(1));
+    if (section) {
+        section.tabIndex = -1;
+        section.focus({ preventScroll: true });
     }
-  });
-}, {
-  threshold: 0.15
+    setMenu(false);
 });
 
-revealElements.forEach((el) => observer.observe(el));
+let menuFrame = 0;
+let activeLink;
 
+function updateCurrentSection() {
+    menuFrame = 0;
+    const readingLine = header.getBoundingClientRect().bottom + Math.min(window.innerHeight * .18, 150);
+    let current = sections[0].link;
 
-/* =========================
-TYPEWRITER (OTIMIZADO)
-========================= */
-
-const typingElement = document.querySelector(".hero-subtitle");
-
-if (typingElement) {
-
-  const words = [
-    "Desenvolvedora Web",
-    "Suporte Técnico",
-      
-
-  ];
-
-  let wordIndex = 0;
-  let letterIndex = 0;
-  let isDeleting = false;
-
-  function typeEffect() {
-
-    const currentWord = words[wordIndex];
-
-    if (isDeleting) {
-      letterIndex--;
-    } else {
-      letterIndex++;
+    for (const { link, section } of sections) {
+        if (section.getBoundingClientRect().top <= readingLine) current = link;
     }
 
-    typingElement.textContent = currentWord.substring(0, letterIndex);
+    const atBottom = window.scrollY > 0 &&
+        Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight - 2;
+    if (atBottom) current = links.at(-1);
 
-    let speed = isDeleting ? 50 : 90;
-
-    if (!isDeleting && letterIndex === currentWord.length) {
-      speed = 1200;
-      isDeleting = true;
+    if (current === activeLink) return;
+    activeLink?.removeAttribute('aria-current');
+    current.setAttribute('aria-current', 'location');
+    activeLink = current;
+    for (const link of links) {
+        if (link !== current && link.hasAttribute('aria-current')) link.removeAttribute('aria-current');
     }
-
-    if (isDeleting && letterIndex === 0) {
-      isDeleting = false;
-      wordIndex = (wordIndex + 1) % words.length;
-      speed = 300;
-    }
-
-    setTimeout(typeEffect, speed);
-  }
-
-  typeEffect();
 }
 
-
-/* =========================
-CUSTOM CURSOR (SENIOR VERSION)
-========================= */
-
-const cursor = document.querySelector(".custom-cursor");
-
-if (cursor) {
-  document.addEventListener("mousemove", (e) => {
-    cursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
-  });
+function scheduleSectionUpdate() {
+    if (!menuFrame) menuFrame = window.requestAnimationFrame(updateCurrentSection);
 }
 
+window.addEventListener('scroll', scheduleSectionUpdate, { passive: true });
+window.addEventListener('resize', scheduleSectionUpdate);
+window.addEventListener('pageshow', scheduleSectionUpdate);
+scheduleSectionUpdate();
 
-/* Navegação da galeria em telas pequenas */
-const projectGallery = document.getElementById("projectsGallery");
-const galleryControls = document.querySelector(".project-gallery-controls");
+if ('IntersectionObserver' in window && 'animate' in Element.prototype) {
+    const targets = document.querySelectorAll('[data-reveal]');
+    const seen = new WeakSet();
+    const active = new Set();
+    const observer = new IntersectionObserver(entries => {
+        for (const { isIntersecting, target } of entries) {
+            if (!isIntersecting || motion.matches) continue;
+            seen.add(target);
+            observer.unobserve(target);
+            if (target.contains(document.activeElement)) continue;
 
-if (projectGallery && galleryControls) {
-  const cards = projectGallery.querySelectorAll(".project-card");
-  const [previousButton, nextButton] = galleryControls.querySelectorAll("button");
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+            const animation = target.animate([
+                { opacity: .75, transform: 'translateY(10px)' },
+                { opacity: 1, transform: 'none' }
+            ], { duration: 520, easing: 'cubic-bezier(.22, 1, .36, 1)' });
 
-  if (cards.length > 1) {
-    projectGallery.classList.add("is-scrollable");
-    galleryControls.hidden = false;
+            active.add(animation);
+            const forget = () => active.delete(animation);
+            animation.addEventListener('finish', forget, { once: true });
+            animation.addEventListener('cancel', forget, { once: true });
+        }
+    }, { threshold: .06 });
 
-    function updateGalleryControls() {
-      const maxScroll = projectGallery.scrollWidth - projectGallery.clientWidth;
-      previousButton.disabled = projectGallery.scrollLeft <= 1;
-      nextButton.disabled = projectGallery.scrollLeft >= maxScroll - 1;
+    function syncReveal() {
+        observer.disconnect();
+        if (motion.matches) {
+            for (const animation of active) animation.cancel();
+        } else {
+            for (const target of targets) {
+                if (!seen.has(target)) observer.observe(target);
+            }
+        }
     }
 
-    galleryControls.addEventListener("click", (event) => {
-      const button = event.target.closest("[data-project-step]");
-      if (!button) return;
-
-      const stepWidth = cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
-      const currentIndex = Math.round(projectGallery.scrollLeft / stepWidth);
-      const nextIndex = currentIndex + Number(button.dataset.projectStep);
-
-      projectGallery.scrollTo({
-        left: nextIndex * stepWidth,
-        behavior: reducedMotion.matches ? "instant" : "smooth"
-      });
-    });
-
-    projectGallery.addEventListener("scroll", updateGalleryControls, { passive: true });
-    window.addEventListener("resize", updateGalleryControls);
-    updateGalleryControls();
-  }
-}
-
-/* Botão Flutuante */
-const btn = document.querySelector(".floating-btn");
-const footer = document.querySelector("footer");
-
-if (btn && footer) {
-  const observer = new IntersectionObserver((entries) => {
-    const entry = entries[0];
-
-    if (entry.isIntersecting) {
-      btn.classList.remove("show"); // esconde no footer
-    } else {
-      if (window.scrollY > 300) {
-        btn.classList.add("show"); // mostra fora do footer
-      }
-    }
-  });
-
-  observer.observe(footer);
-
-  window.addEventListener("scroll", () => {
-    if (window.scrollY > 300) {
-      btn.classList.add("show");
-    } else {
-      btn.classList.remove("show");
-    }
-  });
-
-  btn.addEventListener("click", (e) => {
-    e.preventDefault();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
+    motion.addEventListener('change', syncReveal);
+    syncReveal();
 }
