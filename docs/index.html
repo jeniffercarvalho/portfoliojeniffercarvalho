@@ -18,8 +18,8 @@
     <meta property="og:image:alt" content="Jeniffer Carvalho, desenvolvedora de software e fundadora da SD Soluções Digitais">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="images/portfolio-icon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles/style.css?v=20261207-perfil">
-    <script defer src="js/script.js?v=20261207-perfil"></script>
+    <link rel="stylesheet" href="styles/style.css?v=20261207-tecnologias">
+    <script defer src="js/script.js?v=20261207-tecnologias"></script>
 </head>
 <body>
 <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -178,53 +178,63 @@
             </div>
         </section>
 
-        <section class="profile-tech" id="skills" aria-labelledby="titulo-skills" data-reveal>
-            <h2 id="titulo-skills"><svg class="icon" aria-hidden="true"><use href="#icon-code"></use></svg> Tecnologias</h2>
-            <div class="tech-grid">
-                <div class="tech-group tech-group--frontend">
-                    <h3>Frontend</h3>
-                    <ul class="tech-list">
-                        <li><img src="images/tech/html5.svg" width="20" height="20" alt="" loading="lazy"><span>HTML5</span></li>
-                        <li><img src="images/tech/css3.svg" width="20" height="20" alt="" loading="lazy"><span>CSS3</span></li>
-                        <li><img src="images/tech/javascript.svg" width="20" height="20" alt="" loading="lazy"><span>JavaScript</span></li>
-                        <li><img src="images/tech/typescript.svg" width="20" height="20" alt="" loading="lazy"><span>TypeScript</span></li>
-                        <li><img src="images/tech/react.svg" width="20" height="20" alt="" loading="lazy"><span>React</span></li>
-                        <li><img src="images/tech/nextjs.svg" width="20" height="20" alt="" loading="lazy"><span>Next.js</span></li>
-                        <li><img src="images/tech/tailwindcss.svg" width="20" height="20" alt="" loading="lazy"><span>Tailwind CSS</span></li>
-                    </ul>
-                </div>
-                <div class="tech-group">
-                    <h3>Backend</h3>
-                    <ul class="tech-list">
-                        <li><img src="images/tech/nodejs.svg" width="20" height="20" alt="" loading="lazy"><span>Node.js</span></li>
-                    </ul>
-                </div>
-                <div class="tech-group">
-                    <h3>Banco de dados</h3>
-                    <ul class="tech-list">
-                        <li><img src="images/tech/mysql.svg" width="20" height="20" alt="" loading="lazy"><span>MySQL</span></li>
-                        <li><img src="images/tech/postgresql.svg" width="20" height="20" alt="" loading="lazy"><span>PostgreSQL</span></li>
-                        <li><img src="images/tech/supabase.svg" width="20" height="20" alt="" loading="lazy"><span>Supabase</span></li>
-                    </ul>
-                </div>
-                <div class="tech-group">
-                    <h3>Infraestrutura e publicação</h3>
-                    <ul class="tech-list">
-                        <li><img src="images/tech/github.svg" width="20" height="20" alt="" loading="lazy"><span>GitHub Pages</span></li>
-                        <li><img src="images/tech/vercel.svg" width="20" height="20" alt="" loading="lazy"><span>Vercel</span></li>
-                    </ul>
-                </div>
-                <div class="tech-group">
-                    <h3>Versionamento e ferramentas</h3>
-                    <ul class="tech-list">
-                        <li><img src="images/tech/git.svg" width="20" height="20" alt="" loading="lazy"><span>Git</span></li>
-                        <li><img src="images/tech/github.svg" width="20" height="20" alt="" loading="lazy"><span>GitHub</span></li>
-                        <li><img src="images/tech/vscode.svg" width="20" height="20" alt="" loading="lazy"><span>VS Code</span></li>
-                    </ul>
-                </div>
-            </div>
-        </section>
     </div>
+
+    <section class="shell profile-tech" id="skills" aria-labelledby="titulo-skills" data-reveal>
+        <h2 id="titulo-skills"><svg class="icon" aria-hidden="true"><use href="#icon-code"></use></svg> Tecnologias</h2>
+        <div class="tech-filters" role="group" aria-label="Filtrar tecnologias" hidden>
+            <button type="button" data-tech-filter="frontend" aria-pressed="true" aria-controls="tech-catalog">Frontend</button>
+            <button type="button" data-tech-filter="backend" aria-pressed="false" aria-controls="tech-catalog">Backend</button>
+            <button type="button" data-tech-filter="data" aria-pressed="false" aria-controls="tech-catalog">Banco de dados</button>
+            <button type="button" data-tech-filter="infra" aria-pressed="false" aria-controls="tech-catalog">Infraestrutura</button>
+            <button type="button" data-tech-filter="tools" aria-pressed="false" aria-controls="tech-catalog">Ferramentas</button>
+            <button type="button" data-tech-filter="all" aria-pressed="false" aria-controls="tech-catalog">Todas</button>
+        </div>
+        <p class="sr-only" aria-live="polite" id="tech-count"></p>
+        <div class="tech-grid" id="tech-catalog">
+            <div class="tech-group tech-group--frontend" data-tech-category="frontend">
+                <h3>Frontend</h3>
+                <ul class="tech-list">
+                    <li><img src="images/tech/html5.svg" width="20" height="20" alt="" loading="lazy"><span>HTML5</span></li>
+                    <li><img src="images/tech/css3.svg" width="20" height="20" alt="" loading="lazy"><span>CSS3</span></li>
+                    <li><img src="images/tech/javascript.svg" width="20" height="20" alt="" loading="lazy"><span>JavaScript</span></li>
+                    <li><img src="images/tech/typescript.svg" width="20" height="20" alt="" loading="lazy"><span>TypeScript</span></li>
+                    <li><img src="images/tech/react.svg" width="20" height="20" alt="" loading="lazy"><span>React</span></li>
+                    <li><img src="images/tech/nextjs.svg" width="20" height="20" alt="" loading="lazy"><span>Next.js</span></li>
+                    <li><img src="images/tech/tailwindcss.svg" width="20" height="20" alt="" loading="lazy"><span>Tailwind CSS</span></li>
+                </ul>
+            </div>
+            <div class="tech-group" data-tech-category="backend">
+                <h3>Backend</h3>
+                <ul class="tech-list">
+                    <li><img src="images/tech/nodejs.svg" width="20" height="20" alt="" loading="lazy"><span>Node.js</span></li>
+                </ul>
+            </div>
+            <div class="tech-group" data-tech-category="data">
+                <h3>Banco de dados</h3>
+                <ul class="tech-list">
+                    <li><img src="images/tech/mysql.svg" width="20" height="20" alt="" loading="lazy"><span>MySQL</span></li>
+                    <li><img src="images/tech/postgresql.svg" width="20" height="20" alt="" loading="lazy"><span>PostgreSQL</span></li>
+                    <li><img src="images/tech/supabase.svg" width="20" height="20" alt="" loading="lazy"><span>Supabase</span></li>
+                </ul>
+            </div>
+            <div class="tech-group" data-tech-category="infra">
+                <h3>Infraestrutura e publicação</h3>
+                <ul class="tech-list">
+                    <li><img src="images/tech/github.svg" width="20" height="20" alt="" loading="lazy"><span>GitHub Pages</span></li>
+                    <li><img src="images/tech/vercel.svg" width="20" height="20" alt="" loading="lazy"><span>Vercel</span></li>
+                </ul>
+            </div>
+            <div class="tech-group" data-tech-category="tools">
+                <h3>Versionamento e ferramentas</h3>
+                <ul class="tech-list">
+                    <li><img src="images/tech/git.svg" width="20" height="20" alt="" loading="lazy"><span>Git</span></li>
+                    <li><img src="images/tech/github.svg" width="20" height="20" alt="" loading="lazy"><span>GitHub</span></li>
+                    <li><img src="images/tech/vscode.svg" width="20" height="20" alt="" loading="lazy"><span>VS Code</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
 
     <section class="shell section contact" id="contato" aria-labelledby="titulo-contato" data-reveal>
         <div class="contact-panel">
@@ -237,9 +247,9 @@
             </div>
             <ul class="contact-links">
                 <li><a class="btn btn-small" href="https://wa.me/5521994267733" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-chat"></use></svg> WhatsApp</a></li>
-                <li><a class="btn btn-small" href="mailto:jeni.silva.sj@gmail.com"><svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg> E-mail</a></li>
                 <li><a class="btn btn-small" href="https://www.linkedin.com/in/jeniffercarvalho/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
                 <li><a class="btn btn-small" href="https://github.com/jeniffercarvalho" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                <li class="contact-email"><a class="btn btn-small" href="mailto:jeni.silva.sj@gmail.com"><svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg> jeni.silva.sj@gmail.com</a></li>
             </ul>
         </div>
     </section>
@@ -255,6 +265,7 @@
             <a href="#projetos">Projetos</a>
             <a href="#servicos">Serviços</a>
             <a href="#sobre">Sobre</a>
+            <a href="#skills">Tecnologias</a>
             <a href="#contato">Contato</a>
             <a href="https://github.com/jeniffercarvalho" target="_blank" rel="noopener noreferrer">GitHub</a>
             <a href="https://www.linkedin.com/in/jeniffercarvalho/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
