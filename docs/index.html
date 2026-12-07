@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Jeniffer Carvalho — Desenvolvedora de Software</title>
     <meta name="description" content="Portfólio de Jeniffer Carvalho, desenvolvedora de software e fundadora da SD Soluções Digitais. Sites profissionais, sistemas personalizados e produtos SaaS.">
-    <meta name="theme-color" content="#071424">
+    <meta name="theme-color" content="#061126">
     <link rel="canonical" href="https://jeniffercarvalho.github.io/portfoliojeniffercarvalho/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pt_BR">
@@ -18,8 +18,8 @@
     <meta property="og:image:alt" content="Jeniffer Carvalho, desenvolvedora de software e fundadora da SD Soluções Digitais">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="images/portfolio-icon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles/style.css?v=20261207">
-    <script defer src="js/script.js?v=20261207"></script>
+    <link rel="stylesheet" href="styles/style.css?v=20261207-perfil">
+    <script defer src="js/script.js?v=20261207-perfil"></script>
 </head>
 <body>
 <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -145,44 +145,85 @@
     </section>
 
     <div class="shell profile-grid">
-        <section class="profile-block" id="sobre" aria-labelledby="titulo-sobre" data-reveal>
-            <h2 id="titulo-sobre"><svg class="icon" aria-hidden="true"><use href="#icon-person"></use></svg> Sobre mim</h2>
-            <p>Sou desenvolvedora de software e fundadora da <strong>SD Soluções Digitais</strong>. Desenvolvo sites, sistemas personalizados e produtos digitais para organizar processos e automatizar tarefas.</p>
-            <p>Minha atuação une desenvolvimento de software e experiência do usuário, com foco em soluções funcionais, seguras e adaptadas a diferentes segmentos.</p>
-            <a class="text-link" href="#experiencia">Conheça minha trajetória <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
-        </section>
-
-        <section class="profile-block" id="skills" aria-labelledby="titulo-skills" data-reveal>
-            <h2 id="titulo-skills"><svg class="icon" aria-hidden="true"><use href="#icon-code"></use></svg> Tecnologias</h2>
-            <dl class="skills-list">
-                <div><dt>Frontend</dt><dd>HTML5, CSS3, JavaScript, TypeScript, React, Next.js e Tailwind CSS</dd></div>
-                <div><dt>Backend</dt><dd>Node.js</dd></div>
-                <div><dt>Banco de dados</dt><dd>MySQL e PostgreSQL (Supabase)</dd></div>
-                <div><dt>Infraestrutura e publicação</dt><dd>GitHub Pages e Vercel</dd></div>
-                <div><dt>Versionamento e ferramentas</dt><dd>Git, GitHub e VS Code</dd></div>
-            </dl>
-        </section>
-
-        <div class="profile-block profile-study">
-            <section id="formacao" aria-labelledby="titulo-formacao" data-reveal>
-                <h2 id="titulo-formacao"><svg class="icon" aria-hidden="true"><use href="#icon-book"></use></svg> Formação</h2>
-                <p><strong>Análise e Desenvolvimento de Sistemas (ADS)</strong><br>Gran Faculdade · Em formação</p>
+        <div class="profile-overview">
+            <section class="profile-surface profile-about" id="sobre" aria-labelledby="titulo-sobre" data-reveal>
+                <h2 id="titulo-sobre"><svg class="icon" aria-hidden="true"><use href="#icon-person"></use></svg> Sobre mim</h2>
+                <p>Sou desenvolvedora de software e fundadora da <strong>SD Soluções Digitais</strong>. Desenvolvo sites, sistemas personalizados e produtos digitais para organizar processos e automatizar tarefas.</p>
+                <p>Minha atuação une desenvolvimento de software e experiência do usuário, com foco em soluções funcionais, seguras e adaptadas a diferentes segmentos.</p>
             </section>
-            <section id="experiencia" aria-labelledby="titulo-experiencia" data-reveal>
-                <h2 id="titulo-experiencia"><svg class="icon" aria-hidden="true"><use href="#icon-brief"></use></svg> Experiência</h2>
-                <dl class="experience-list">
-                    <div>
-                        <dt>R11 Comércio de Peças · 2018–2022</dt>
-                        <dd><strong>Suporte técnico</strong> · Atendimento ao usuário, diagnóstico de problemas, instalação de software e manutenção básica.</dd>
-                        <dd><strong>Administrativo</strong> · Controle de documentos, atendimento ao cliente e suporte operacional.</dd>
-                    </div>
-                    <div>
-                        <dt>SD Soluções Digitais</dt>
-                        <dd>Projetos próprios, soluções digitais e desenvolvimento de produtos SaaS.</dd>
-                    </div>
-                </dl>
+
+            <section class="profile-surface profile-education" id="formacao" aria-labelledby="titulo-formacao" data-reveal>
+                <h2 id="titulo-formacao"><svg class="icon" aria-hidden="true"><use href="#icon-book"></use></svg> Formação</h2>
+                <h3>Análise e Desenvolvimento de Sistemas (ADS)</h3>
+                <p>Gran Faculdade</p>
+                <span class="education-status">Em formação</span>
             </section>
         </div>
+
+        <section class="profile-surface profile-experience" id="experiencia" aria-labelledby="titulo-experiencia" data-reveal>
+            <h2 id="titulo-experiencia"><svg class="icon" aria-hidden="true"><use href="#icon-brief"></use></svg> Experiência</h2>
+            <div class="experience-grid">
+                <article class="experience-entry">
+                    <h3>R11 Comércio de Peças</h3>
+                    <p class="experience-period">2018–2022</p>
+                    <ul>
+                        <li><strong>Suporte técnico</strong> · Atendimento ao usuário, diagnóstico de problemas, instalação de software e manutenção básica.</li>
+                        <li><strong>Administrativo</strong> · Controle de documentos, atendimento ao cliente e suporte operacional.</li>
+                    </ul>
+                </article>
+                <article class="experience-entry">
+                    <h3>SD Soluções Digitais</h3>
+                    <p>Projetos próprios, soluções digitais e desenvolvimento de produtos SaaS.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="profile-tech" id="skills" aria-labelledby="titulo-skills" data-reveal>
+            <h2 id="titulo-skills"><svg class="icon" aria-hidden="true"><use href="#icon-code"></use></svg> Tecnologias</h2>
+            <div class="tech-grid">
+                <div class="tech-group tech-group--frontend">
+                    <h3>Frontend</h3>
+                    <ul class="tech-list">
+                        <li><img src="images/tech/html5.svg" width="20" height="20" alt="" loading="lazy"><span>HTML5</span></li>
+                        <li><img src="images/tech/css3.svg" width="20" height="20" alt="" loading="lazy"><span>CSS3</span></li>
+                        <li><img src="images/tech/javascript.svg" width="20" height="20" alt="" loading="lazy"><span>JavaScript</span></li>
+                        <li><img src="images/tech/typescript.svg" width="20" height="20" alt="" loading="lazy"><span>TypeScript</span></li>
+                        <li><img src="images/tech/react.svg" width="20" height="20" alt="" loading="lazy"><span>React</span></li>
+                        <li><img src="images/tech/nextjs.svg" width="20" height="20" alt="" loading="lazy"><span>Next.js</span></li>
+                        <li><img src="images/tech/tailwindcss.svg" width="20" height="20" alt="" loading="lazy"><span>Tailwind CSS</span></li>
+                    </ul>
+                </div>
+                <div class="tech-group">
+                    <h3>Backend</h3>
+                    <ul class="tech-list">
+                        <li><img src="images/tech/nodejs.svg" width="20" height="20" alt="" loading="lazy"><span>Node.js</span></li>
+                    </ul>
+                </div>
+                <div class="tech-group">
+                    <h3>Banco de dados</h3>
+                    <ul class="tech-list">
+                        <li><img src="images/tech/mysql.svg" width="20" height="20" alt="" loading="lazy"><span>MySQL</span></li>
+                        <li><img src="images/tech/postgresql.svg" width="20" height="20" alt="" loading="lazy"><span>PostgreSQL</span></li>
+                        <li><img src="images/tech/supabase.svg" width="20" height="20" alt="" loading="lazy"><span>Supabase</span></li>
+                    </ul>
+                </div>
+                <div class="tech-group">
+                    <h3>Infraestrutura e publicação</h3>
+                    <ul class="tech-list">
+                        <li><img src="images/tech/github.svg" width="20" height="20" alt="" loading="lazy"><span>GitHub Pages</span></li>
+                        <li><img src="images/tech/vercel.svg" width="20" height="20" alt="" loading="lazy"><span>Vercel</span></li>
+                    </ul>
+                </div>
+                <div class="tech-group">
+                    <h3>Versionamento e ferramentas</h3>
+                    <ul class="tech-list">
+                        <li><img src="images/tech/git.svg" width="20" height="20" alt="" loading="lazy"><span>Git</span></li>
+                        <li><img src="images/tech/github.svg" width="20" height="20" alt="" loading="lazy"><span>GitHub</span></li>
+                        <li><img src="images/tech/vscode.svg" width="20" height="20" alt="" loading="lazy"><span>VS Code</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
     </div>
 
     <section class="shell section contact" id="contato" aria-labelledby="titulo-contato" data-reveal>
