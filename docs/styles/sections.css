@@ -278,7 +278,7 @@ body:has(.portfolio-sections) .header-cv { border-radius:999px; padding-inline:1
  #inicio h1::after { content:""; display:block; width:72%; height:10px; border-top:3px solid #1bd5ef; border-radius:50%; margin-top:12px; }
  #inicio .hero-description { font-size:clamp(1rem,min(1.65vw,2.8vh),1.45rem); max-width:49ch; line-height:1.45; margin-top:12px; }
  #inicio .hero-actions { margin-top:clamp(14px,2.4vh,26px); }
- #inicio .hero-actions .btn-primary { font-size:clamp(.95rem,1.3vw,1.2rem); min-height:clamp(44px,6.5vh,64px); padding-inline:24px; background:linear-gradient(180deg,#79edfa,#08c8e9); }
+ #inicio .hero-actions .btn-primary { font-size:.95rem; min-height:44px; padding:8px 16px; gap:8px; background:linear-gradient(180deg,#79edfa,#08c8e9); }
  #inicio .hero-highlights { margin-top:clamp(14px,2.5vh,28px); flex-wrap:nowrap; }
  #inicio .hero-highlights li { font-size:clamp(.7rem,1.05vw,1.05rem); gap:9px; padding-inline:clamp(6px,1vw,18px); }
  #inicio .hero-highlights .icon { width:clamp(25px,2.6vw,42px); height:clamp(25px,2.6vw,42px); flex:none; }
