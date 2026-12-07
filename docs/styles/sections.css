@@ -59,3 +59,29 @@ body:has(.portfolio-sections) .site-footer { background:#031321; border-top:1px 
 @media (max-width:760px) { .solutions-heading,.portfolio-sections .about-section,.journey-grid,.qualification-grid,.portfolio-sections .contact-panel { grid-template-columns:minmax(0,1fr); } .solutions-heading { gap:8px; } .solutions-heading .services-intro { border:0; padding:0; } .portfolio-sections .about-visual { max-width:500px; } .journey-grid .profile-tech { border-left:0; border-top:1px solid var(--edge); padding:22px 0 0; } .portfolio-sections .contact h2 { grid-row:auto; max-width:none; } .portfolio-sections .contact-links { grid-column:1; } .qualification-grid { gap:12px; } }
 @media (max-width:480px) { .portfolio-sections .services-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } .portfolio-sections .services-list li { min-height:145px; } .portfolio-sections .contact-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); } .portfolio-sections .contact-links .btn { width:100%; } .portfolio-sections .contact-links .icon { display:inline-block!important; } .portfolio-sections .contact-email { grid-column:1/-1; } }
 @media (prefers-reduced-motion:no-preference) { .journey-grid .experience-grid.timeline-reveal::before { animation:timeline-grow 800ms var(--ease) both; } @keyframes timeline-grow { from { transform:scaleY(0); } to { transform:scaleY(1); } } }
+/* Abertura integrada à identidade das demais seções; retrato original preservado. */
+body:has(.portfolio-sections) .site-header { background:#031321; border-bottom-color:#174661; }
+body:has(.portfolio-sections) .header-cv { background:#071b2b; border:1px solid #49c9ed; border-radius:9px; }
+#inicio.hero {
+    --accent:#40d9f5; --text:#f3f8ff; --muted:#c5d9e8;
+    background: url("../images/hero-curvas.svg") center / 100% 100% no-repeat,
+        radial-gradient(ellipse at 76% 49%, #0b4264 0%, #082e4a 29%, transparent 64%), #031321;
+    border-bottom:1px solid #174661;
+    padding-inline:max(clamp(16px,4vw,50px),calc((100% - 1320px)/2));
+}
+#inicio .hero-copy .eyebrow { display:inline-flex; width:fit-content; max-width:100%; padding:5px 13px; border:1px solid #245a7d; border-radius:100px; background:#082239; color:#40d9f5; font-size:.82rem; font-weight:600; letter-spacing:.035em; text-transform:none; }
+#inicio .eyebrow::before,#inicio .eyebrow::after { display:none; }
+#inicio h1 { color:#f3f8ff; font-style:normal; font-weight:750; letter-spacing:-.035em; line-height:1.08; }
+#inicio h1 span { color:#40d9f5; font-weight:750; font-size:1em; }
+#inicio .hero-description { color:#c5d9e8; line-height:1.55; }
+#inicio .hero-media::before { background:radial-gradient(ellipse at 50% 53%,#0a75a65c,transparent 68%); }
+#inicio .hero-actions .btn-primary { background:#24cdeb; border:1px solid #49c9ed; color:#031321; border-radius:9px; font-weight:700; box-shadow:0 5px 24px #00a4d024; transition:background 180ms,transform 180ms; }
+#inicio .availability { background:#082239; border:1px solid #245a7d; color:#c5d9e8; }
+#inicio .availability::before { background:#59dca1; }
+@media (hover:hover) { #inicio .hero-actions .btn-primary:hover { background:#78e9ff; transform:translateY(-2px); } }
+@media (max-width:800px) {
+    #inicio.hero { background:url("../images/hero-curvas.svg") center / 100% 100% no-repeat,radial-gradient(ellipse at 50% 32%,#0b4264 0%,#082e4a 30%,transparent 62%),#031321; }
+    #inicio .hero-copy .eyebrow { font-size:clamp(.71rem,2.5vw,.82rem); }
+    #inicio h1 { text-wrap:balance; }
+    #inicio .hero-actions .btn-primary { border-radius:9px; }
+}
