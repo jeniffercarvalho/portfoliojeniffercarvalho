@@ -601,3 +601,14 @@ body:has(.portfolio-sections) a:focus-visible,body:has(.portfolio-sections) butt
     }
     #inicio .hero-intro .hero-actions { max-width:94%; }
 }
+
+/* Mobile: integra a base do retrato ao fundo escuro sem alterar a fotografia. */
+@media (max-width:800px) {
+    #inicio.hero {
+        background:linear-gradient(to bottom,transparent 48%,rgba(3,19,33,.22) 60%,rgba(3,19,33,.76) 76%,#031321 91%),radial-gradient(ellipse at 65% 37%,#0c5078 0%,#082d49 31%,transparent 69%),#031321;
+    }
+    #inicio .hero-media img {
+        -webkit-mask-image:linear-gradient(to bottom,#000 0 73%,rgba(0,0,0,.96) 79%,rgba(0,0,0,.78) 85%,rgba(0,0,0,.40) 92%,rgba(0,0,0,.10) 97%,transparent 100%);
+        mask-image:linear-gradient(to bottom,#000 0 73%,rgba(0,0,0,.96) 79%,rgba(0,0,0,.78) 85%,rgba(0,0,0,.40) 92%,rgba(0,0,0,.10) 97%,transparent 100%);
+    }
+}
