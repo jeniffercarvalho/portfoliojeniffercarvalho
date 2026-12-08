@@ -3,61 +3,20 @@ if (year) year.textContent = new Date().getFullYear();
 
 const header = document.querySelector('.site-header');
 const menu = document.querySelector('#menu-principal');
-const toggle = document.querySelector('.menu-toggle');
 const mobile = window.matchMedia('(max-width: 800px)');
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-let closeTimer;
-
-function setMenu(open, { immediate = false, restoreFocus = false } = {}) {
-    window.clearTimeout(closeTimer);
-    menu.removeAttribute('data-closing');
-    toggle.setAttribute('aria-expanded', String(open));
-
-    if (open || !mobile.matches) {
-        menu.hidden = false;
-        menu.inert = false;
-        return;
-    }
-
-    if (restoreFocus) toggle.focus();
-    menu.inert = true;
-
-    if (immediate || motion.matches || menu.hidden) {
-        menu.hidden = true;
-        return;
-    }
-
-    menu.setAttribute('data-closing', '');
-    closeTimer = window.setTimeout(() => {
-        menu.hidden = true;
-        menu.removeAttribute('data-closing');
-    }, 180);
-}
-
 function syncViewport() {
     if (mobile.matches && menu.contains(document.activeElement)) {
-        toggle.hidden = false;
-        toggle.focus();
+        header.querySelector('.header-cv')?.focus();
     }
-    toggle.hidden = !mobile.matches;
-    setMenu(false, { immediate: true });
+    menu.hidden = mobile.matches;
+    menu.inert = mobile.matches;
 }
 
 header.dataset.menuReady = '';
 mobile.addEventListener('change', syncViewport);
 syncViewport();
-
-toggle.addEventListener('click', () => {
-    const open = toggle.getAttribute('aria-expanded') !== 'true';
-    setMenu(open, { restoreFocus: !open });
-});
-
-header.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
-        setMenu(false, { restoreFocus: true });
-    }
-});
 
 const links = Array.from(menu.querySelectorAll('a[href^="#"]'));
 const sections = links.map(link => ({ link, section: document.getElementById(link.hash.slice(1)) }))
@@ -65,17 +24,6 @@ const sections = links.map(link => ({ link, section: document.getElementById(lin
 sections.sort((first, second) =>
     first.section.compareDocumentPosition(second.section) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1
 );
-
-menu.addEventListener('click', event => {
-    const link = event.target.closest('a[href^="#"]');
-    if (!link || !mobile.matches) return;
-    const section = document.getElementById(link.hash.slice(1));
-    if (section) {
-        section.tabIndex = -1;
-        section.focus({ preventScroll: true });
-    }
-    setMenu(false);
-});
 
 let menuFrame = 0;
 let activeLink;

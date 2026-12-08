@@ -698,3 +698,12 @@ body:has(#inicio.hero) .brand .icon { color: #00baf1; }
     #inicio .hero-media img { max-height: 36svh; }
     #inicio .hero-actions, #inicio .availability { margin-top: 10px; }
 }
+
+/* Cabeçalho mobile: currículo em destaque, sem navegação expansível. */
+@media (max-width: 800px) {
+    .site-header .header-inner { flex-wrap: nowrap; }
+    .site-header .site-nav,
+    .site-header .menu-toggle { display: none; }
+    body .site-header .header-cv { min-height: 44px; padding-inline: clamp(12px, 4vw, 22px); font-size: .875rem; gap: 8px; white-space: nowrap; }
+    body:has(.portfolio-sections) .site-header .header-cv { padding-inline: clamp(12px, 4vw, 22px); }
+}
