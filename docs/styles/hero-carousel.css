@@ -10,3 +10,21 @@
 @media(prefers-reduced-motion:reduce) {
     #inicio .hero-media > img { transition:none; }
 }
+
+/* Ampliação exclusiva dos mockups, aproveitando a margem até a borda direita. */
+@media (min-width:801px) {
+    #inicio .hero-media > img.hero-project-slide {
+        width:min(110%, calc(100% + max(clamp(16px,4vw,56px), (100vw - 1440px)/2)));
+        max-width:none;
+        object-position:center;
+    }
+}
+@media (max-width:800px) {
+    #inicio .hero-media > img.hero-project-slide {
+        left:0;
+        right:auto;
+        width:calc(100% + clamp(12px,4vw,26px));
+        max-width:none;
+        object-position:center;
+    }
+}
