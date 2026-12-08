@@ -54,7 +54,7 @@
     #inicio .hero-media > img.hero-project-slide {
         top:0;
         bottom:0;
-        left:0;
+        left:-6px;
         right:auto;
         width:calc(100% + clamp(12px,4vw,26px) - 2px);
         height:100%;
