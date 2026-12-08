@@ -586,3 +586,18 @@ body:has(.portfolio-sections) a:focus-visible,body:has(.portfolio-sections) butt
     #inicio .hero-intro { padding-top:clamp(20px,10vw,60px); }
     #inicio .hero-media img { width:175%; transform:translateX(-22%); }
 }
+
+/* Mobile: melhorar a leitura mantendo respiro entre texto e retrato. */
+@media (max-width:800px) {
+    #inicio .hero-intro h1 {
+        font-size:clamp(1.45rem,6.9vw,3.4rem);
+        max-width:100%;
+        letter-spacing:-.045em;
+    }
+    #inicio .hero-intro .hero-description {
+        font-size:clamp(.82rem,3.5vw,1.25rem);
+        max-width:90%;
+        line-height:1.36;
+    }
+    #inicio .hero-intro .hero-actions { max-width:94%; }
+}
