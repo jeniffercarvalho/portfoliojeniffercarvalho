@@ -15,7 +15,8 @@
 @media (min-width:801px) {
     #inicio .hero-media > img.hero-project-slide {
         left:-3%;
-        width:min(118%, calc(103% + max(clamp(16px,4vw,56px), (100vw - 1440px)/2)));
+        top:-3%; height:106%; max-height:none;
+        width:min(124%, calc(103% + max(clamp(16px,4vw,56px), (100vw - 1440px)/2)));
         max-width:none;
         object-position:center;
     }
@@ -36,15 +37,22 @@
    ou a posição dos textos. A imagem inteira continua em object-fit:contain. */
 @media (max-width:800px) {
     #inicio .hero-media > img.hero-project-slide[src*="hero-imobly.webp"] {
-        content:url("../images/hero-imobly-mobile.webp");
+        content:url("../images/hero-imobly-mobile.webp?v=2");
     }
     #inicio .hero-media > img.hero-project-slide[src*="hero-sd-pdv.webp"] {
-        content:url("../images/hero-sd-pdv-mobile.webp");
+        content:url("../images/hero-sd-pdv-mobile.webp?v=2");
     }
     #inicio .hero-media > img.hero-project-slide {
         left:-4px;
         width:calc(100% + clamp(12px,4vw,26px) + 4px);
         object-fit:contain;
         object-position:center;
+    }
+}
+
+@media (max-width:800px) {
+    #inicio .hero-media > img.hero-project-slide {
+        top:0; height:100%; max-height:none;
+        left:0; width:100%;
     }
 }
