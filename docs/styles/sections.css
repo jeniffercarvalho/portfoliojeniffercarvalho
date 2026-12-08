@@ -474,3 +474,29 @@ body:has(.portfolio-sections) a:focus-visible,body:has(.portfolio-sections) butt
     #inicio .hero-intro .hero-actions .btn-primary { padding-inline:7px; font-size:.68rem; }
     #inicio .hero-intro .hero-actions .btn-primary .icon:first-child { display:none; }
 }
+
+
+/* Mobile: altura natural da abertura e retrato em escala real, sem área vazia. */
+@media(max-width:800px) {
+    #inicio.hero {
+        min-height:0;
+        grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+        grid-template-rows:auto auto;
+        align-content:start; align-items:center;
+        gap:6px 4px;
+        padding:14px clamp(12px,4vw,26px) 16px;
+    }
+    #inicio .hero-intro { align-self:center; gap:8px; }
+    #inicio .hero-media {
+        align-self:start; height:auto; min-height:0;
+        display:flex; align-items:flex-start; justify-content:flex-start;
+    }
+    #inicio .hero-media img {
+        width:155%; max-width:none; height:auto; max-height:none;
+        aspect-ratio:1081/1536; object-fit:contain;
+        transform:translateX(-17%); transform-origin:center;
+    }
+    #inicio .hero-intro .hero-actions { margin-top:3px; }
+    #inicio .hero-highlights { margin:0; padding:3px 0 0; }
+    #inicio .hero-highlights li { gap:4px; }
+}
