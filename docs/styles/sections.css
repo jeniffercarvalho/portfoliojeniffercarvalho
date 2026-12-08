@@ -500,3 +500,15 @@ body:has(.portfolio-sections) a:focus-visible,body:has(.portfolio-sections) butt
     #inicio .hero-highlights { margin:0; padding:3px 0 0; }
     #inicio .hero-highlights li { gap:4px; }
 }
+
+
+/* Mobile: primeira dobra completa, mantendo o conjunto compacto e sem revelar Soluções. */
+@media(max-width:800px) {
+    #inicio.hero {
+        min-height:calc(100vh - 61px);
+        min-height:calc(100dvh - 61px);
+        grid-template-rows:auto auto;
+        align-content:center;
+        row-gap:6px;
+    }
+}
