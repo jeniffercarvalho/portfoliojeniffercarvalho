@@ -52,8 +52,15 @@
 
 @media (max-width:800px) {
     #inicio .hero-media > img.hero-project-slide {
-        top:0; height:112%; max-height:none;
-        left:-8px; width:calc(100% + 16px);
-        object-position:left center;
+        top:clamp(12px, 4vw, 24px);
+        bottom:auto;
+        left:0;
+        right:auto;
+        width:calc(100% + clamp(12px,4vw,26px) - 2px);
+        height:calc(100% + clamp(36px,12vw,80px));
+        max-width:none;
+        max-height:none;
+        object-fit:contain;
+        object-position:right bottom;
     }
 }
