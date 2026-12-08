@@ -13,6 +13,7 @@
             slide.classList.toggle('hero-slide-active', i === next);
             slide.setAttribute('aria-hidden', String(i !== next));
         });
+        media.closest('#inicio').classList.toggle('hero-showing-project', next !== 0);
         index = next;
     }, 6000);
 })();
