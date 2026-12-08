@@ -506,7 +506,7 @@ body:has(.portfolio-sections) a:focus-visible,body:has(.portfolio-sections) butt
 @media(max-width:800px) {
     #inicio.hero {
         min-height:calc(100vh - 61px);
-        min-height:calc(100dvh - 61px);
+        min-height:calc(100svh - 61px);
         grid-template-rows:auto auto;
         align-content:center;
         row-gap:6px;
@@ -518,7 +518,7 @@ body:has(.portfolio-sections) a:focus-visible,body:has(.portfolio-sections) butt
     body:has(.portfolio-sections) .site-header .header-inner { min-height:72px; }
     #inicio.hero {
         min-height:calc(100vh - 73px);
-        min-height:calc(100dvh - 73px);
+        min-height:calc(100svh - 73px);
         grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);
         grid-template-rows:minmax(min-content,1fr) auto;
         align-content:stretch;
