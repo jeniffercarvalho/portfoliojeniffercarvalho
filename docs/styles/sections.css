@@ -590,13 +590,13 @@ body:has(.portfolio-sections) a:focus-visible,body:has(.portfolio-sections) butt
 /* Mobile: melhorar a leitura mantendo respiro entre texto e retrato. */
 @media (max-width:800px) {
     #inicio .hero-intro h1 {
-        font-size:clamp(1.45rem,6.9vw,3.4rem);
+        font-size:clamp(1.48rem,7.15vw,3.5rem);
         max-width:100%;
         letter-spacing:-.045em;
     }
     #inicio .hero-intro .hero-description {
-        font-size:clamp(.82rem,3.5vw,1.25rem);
-        max-width:90%;
+        font-size:clamp(.86rem,3.65vw,1.3rem);
+        max-width:88%;
         line-height:1.36;
     }
     #inicio .hero-intro .hero-actions { max-width:94%; }
