@@ -31,3 +31,20 @@
 }
 
 
+
+/* Versões compactas: apenas no celular, sem modificar o tamanho da coluna
+   ou a posição dos textos. A imagem inteira continua em object-fit:contain. */
+@media (max-width:800px) {
+    #inicio .hero-media > img.hero-project-slide[src*="hero-imobly.webp"] {
+        content:url("../images/hero-imobly-mobile.webp");
+    }
+    #inicio .hero-media > img.hero-project-slide[src*="hero-sd-pdv.webp"] {
+        content:url("../images/hero-sd-pdv-mobile.webp");
+    }
+    #inicio .hero-media > img.hero-project-slide {
+        left:-4px;
+        width:calc(100% + clamp(12px,4vw,26px) + 4px);
+        object-fit:contain;
+        object-position:center;
+    }
+}
