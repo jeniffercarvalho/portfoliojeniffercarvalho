@@ -14,7 +14,8 @@
 /* Ampliação exclusiva dos mockups, aproveitando a margem até a borda direita. */
 @media (min-width:801px) {
     #inicio .hero-media > img.hero-project-slide {
-        width:min(110%, calc(100% + max(clamp(16px,4vw,56px), (100vw - 1440px)/2)));
+        left:-3%;
+        width:min(118%, calc(103% + max(clamp(16px,4vw,56px), (100vw - 1440px)/2)));
         max-width:none;
         object-position:center;
     }
