@@ -612,3 +612,14 @@ body:has(.portfolio-sections) a:focus-visible,body:has(.portfolio-sections) butt
         mask-image:linear-gradient(to bottom,#000 0 73%,rgba(0,0,0,.96) 79%,rgba(0,0,0,.78) 85%,rgba(0,0,0,.40) 92%,rgba(0,0,0,.10) 97%,transparent 100%);
     }
 }
+
+/* Refinamento pontual: conteúdo técnico expansível, sem retirar informações. */
+#projetos .project-objective { color:#c5d9e8; font-size:.9rem; line-height:1.5; margin:0; }
+#projetos .project-tech-details summary { color:#75cee7; cursor:pointer; font-size:.85rem; padding:8px 2px; }
+#projetos .project-tech-details summary:focus-visible { outline:2px solid #67e5ff; outline-offset:3px; }
+.portfolio-sections .contact-email .social-icon { fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+@media(max-width:800px) {
+    #inicio.hero::after { bottom:-49%; }
+    #inicio .hero-highlights { position:relative; z-index:2; }
+    #inicio .hero-intro .hero-actions .btn-primary { min-height:44px; }
+}
