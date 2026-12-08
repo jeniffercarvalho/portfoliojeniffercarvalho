@@ -83,10 +83,14 @@
         </div>
         <div class="hero-media">
             <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none">
-                <defs><filter id="portrait-edge-cleanup" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
-                    <feMorphology in="SourceAlpha" operator="erode" radius="1.5" result="cleanAlpha"/>
-                    <feGaussianBlur in="cleanAlpha" stdDeviation=".35" result="softAlpha"/>
-                    <feComposite in="SourceGraphic" in2="softAlpha" operator="in"/>
+                <defs><filter id="portrait-edge-cleanup" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB" primitiveUnits="objectBoundingBox">
+                    <feMorphology in="SourceAlpha" operator="erode" radius=".004 .0028" result="cleanAlpha"/>
+                    <feGaussianBlur in="cleanAlpha" stdDeviation=".0009 .0006" result="softAlpha"/>
+                    <feFlood x="0" y="0" width="1" height=".28" flood-color="white" result="hairRegion"/>
+                    <feComposite in="SourceAlpha" in2="hairRegion" operator="in" result="hairAlpha"/>
+                    <feComposite in="softAlpha" in2="hairRegion" operator="out" result="bodyAlpha"/>
+                    <feMerge result="preservedAlpha"><feMergeNode in="bodyAlpha"/><feMergeNode in="hairAlpha"/></feMerge>
+                    <feComposite in="SourceGraphic" in2="preservedAlpha" operator="in"/>
                 </filter></defs>
             </svg>
             <img style="filter:url(#portrait-edge-cleanup)" src="images/retrato-original-transparente.png" alt="Retrato de Jeniffer Carvalho" width="1081" height="1536" fetchpriority="high" decoding="async">
