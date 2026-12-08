@@ -385,3 +385,41 @@ body:has(.portfolio-sections) a:focus-visible,body:has(.portfolio-sections) butt
 @media(max-width:800px){ #inicio.hero { grid-template-rows:auto auto auto auto; align-content:center; row-gap:14px; } #inicio .availability { align-self:center; margin-top:4px; } }
 @media(max-width:760px){ .portfolio-sections .contact-panel { grid-template-columns:1fr; text-align:center; } .portfolio-sections .contact-links { justify-self:center; } .portfolio-sections .services-list li { padding:14px 12px; } }
 @media(prefers-reduced-motion:reduce){ .portfolio-sections .contact-links .social-link { transition:none; } }
+
+
+/* Abertura: disponibilidade no início, retrato próximo e diferenciais na base. */
+#inicio .hero-intro .availability {
+    margin:0; max-width:100%; width:fit-content; text-align:left;
+    justify-content:flex-start; align-items:center; gap:8px;
+    padding:8px 13px; border:1px solid #2b587a; border-radius:999px;
+    background:#031725d9; color:#edf7ff; line-height:1.3;
+}
+#inicio .hero-intro .availability::before { background:#61efa6; box-shadow:0 0 12px #61efa655; }
+@media(min-width:801px) {
+    #inicio .hero-media img { width:108%; max-width:none; transform:translateX(-5%); }
+    #inicio .hero-highlights { margin-top:clamp(28px,5vh,52px); }
+}
+@media(max-width:800px) {
+    #inicio.hero {
+        grid-template-rows:minmax(min-content,1fr) auto auto;
+        align-content:stretch;
+        row-gap:clamp(12px,3vw,22px);
+        padding-bottom:clamp(24px,7vw,54px);
+    }
+    #inicio .hero-intro .availability {
+        grid-column:auto; grid-row:auto; align-self:flex-start;
+        font-size:clamp(.67rem,2.75vw,1rem);
+        padding:6px 8px; gap:6px;
+    }
+    #inicio .hero-intro .availability::before { width:8px; height:8px; }
+    #inicio .hero-media img {
+        width:140%; max-width:none; height:100%;
+        transform:translateX(-21%) scale(1.06);
+        transform-origin:50% 90%;
+    }
+    #inicio .hero-highlights {
+        grid-row:3; align-self:end;
+        margin-top:clamp(12px,4vw,32px);
+        padding-block:0;
+    }
+}
