@@ -24,7 +24,7 @@
 
 /* Mobile: reserve a gap above the highlights, keep the approved portrait untouched. */
 @media (max-width:800px) {
-    #inicio .hero-media > img.hero-project-slide[src*="hero-imobly-desktop-recorte.svg"] {
+    #inicio .hero-media > img.hero-project-slide[src*="hero-imobly-desktop-login.svg"] {
         content:url("../images/hero-imobly-mobile.webp?v=2");
     }
     #inicio .hero-media > img.hero-project-slide[src*="hero-sd-pdv-desktop-estoque-recorte.svg"] {
