@@ -719,3 +719,6 @@ body:has(#inicio.hero) .brand .icon { color: #00baf1; }
 }
 
 #projetos .project-card:hover .project-media--pdv img { transform:none; }
+
+#projetos .project-card .project-media--monitor img { object-fit:contain; }
+#projetos .project-card:hover .project-media--monitor img { transform:none; }
