@@ -22,7 +22,7 @@
     }
 }
 
-/* Mobile: reserve a gap above the highlights, keep the approved portrait untouched. */
+/* Align the project mockups alongside the intro on mobile. */
 @media (max-width:800px) {
     #inicio .hero-media > img.hero-project-slide[src*="hero-imobly-desktop-login.svg"] {
         content:url("../images/hero-imobly-mobile.webp?v=2");
@@ -31,12 +31,12 @@
         content:url("../images/hero-sd-pdv-mobile-estoque-recorte.svg");
     }
     #inicio .hero-media > img.hero-project-slide {
-        inset:0 auto auto -10px;
-        width:calc(100% + clamp(12px,4vw,26px) - 2px);
-        height:calc(100% - 12px);
+        inset:0 auto 0 0;
+        width:calc(100% + clamp(12px,4vw,26px));
+        height:100%;
         max-width:none;
         max-height:none;
         object-fit:contain;
-        object-position:right bottom;
+        object-position:center;
     }
 }
