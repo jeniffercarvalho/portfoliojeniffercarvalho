@@ -80,7 +80,7 @@
     }
 
     #inicio .hero-media > img.hero-project-slide[data-project="imobly"] {
-        content:url("../images/hero-imobly-mobile.webp?v=2");
+        content:url("../images/hero-imobly-mobile-login-atual.svg");
     }
 
     #inicio .hero-media > img.hero-project-slide[data-project="sd-pdv"] {
