@@ -23,20 +23,43 @@
 }
 
 /* Align the project mockups alongside the intro on mobile. */
+#inicio .hero-project-text { display:none; }
+
+#inicio.hero[data-project]:not([data-project=""]) .hero-portrait-text,
+#inicio.hero[data-project]:not([data-project=""]) .availability {
+    display:none;
+}
+
+#inicio.hero[data-project="imobly"] .hero-project-text[data-project="imobly"],
+#inicio.hero[data-project="sd-pdv"] .hero-project-text[data-project="sd-pdv"] {
+    display:inline;
+}
+
 @media (max-width:800px) {
-    #inicio .hero-media > img.hero-project-slide[src*="hero-imobly-desktop-login.svg"] {
+    #inicio.hero {
+        min-height:calc(100vh - 73px);
+        min-height:calc(100dvh - 73px);
+        align-content:center;
+    }
+
+    #inicio.hero[data-project]:not([data-project=""]) .hero-intro {
+        align-self:center;
+        padding-top:0;
+    }
+
+    #inicio .hero-media > img.hero-project-slide[data-project="imobly"] {
         content:url("../images/hero-imobly-mobile.webp?v=2");
     }
-    #inicio .hero-media > img.hero-project-slide[src*="hero-sd-pdv-desktop-estoque-recorte.svg"] {
+
+    #inicio .hero-media > img.hero-project-slide[data-project="sd-pdv"] {
         content:url("../images/hero-sd-pdv-mobile-estoque-recorte.svg");
     }
+
     #inicio .hero-media > img.hero-project-slide {
-        inset:0 auto 0 0;
-        width:calc(100% + clamp(12px,4vw,26px));
+        inset:0 auto 0 -4px;
+        width:calc(100% + clamp(12px,4vw,26px) + 4px);
         height:100%;
         max-width:none;
         max-height:none;
-        object-fit:contain;
-        object-position:center;
     }
 }

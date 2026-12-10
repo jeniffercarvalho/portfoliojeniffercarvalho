@@ -1,5 +1,6 @@
 (() => {
-    const media = document.querySelector('#inicio .hero-media');
+    const hero = document.getElementById('inicio');
+    const media = hero?.querySelector('.hero-media');
     if (!media || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const slides = Array.from(media.querySelectorAll(':scope > img'));
     if (slides.length < 2) return;
@@ -13,6 +14,7 @@
             slide.classList.toggle('hero-slide-active', i === next);
             slide.setAttribute('aria-hidden', String(i !== next));
         });
+        hero.dataset.project = slides[next].dataset.project || '';
         index = next;
     }, 6000);
 })();
