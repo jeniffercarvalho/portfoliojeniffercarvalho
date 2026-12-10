@@ -709,10 +709,10 @@ body:has(#inicio.hero) .brand .icon { color: #00baf1; }
 }
 
 #projetos .project-card .project-media--imobly {
-    aspect-ratio:1908 / 940;
+    aspect-ratio:1908 / 990;
 }
 #projetos .project-card .project-media--imobly img {
-    object-fit:contain;
+    object-fit:fill;
 }
 #projetos .project-card:hover .project-media--imobly img {
     transform:none;
