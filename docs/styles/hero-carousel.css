@@ -46,6 +46,10 @@
         grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);
     }
 
+    #inicio.hero[data-project="sd-pdv"] {
+        grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);
+    }
+
     #inicio.hero[data-project]:not([data-project=""]) .hero-intro h1 {
         font-size:clamp(1.6rem,7.8vw,3.8rem);
     }
@@ -65,7 +69,7 @@
     }
 
     #inicio .hero-media > img.hero-project-slide[data-project="sd-pdv"] {
-        content:url("../images/hero-sd-pdv-mobile-estoque-recorte.svg");
+        content:url("../images/hero-sd-pdv-mobile-estoque-recorte.svg?v=2");
     }
 
     #inicio .hero-media > img.hero-project-slide {
