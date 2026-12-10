@@ -42,6 +42,19 @@
         align-content:center;
     }
 
+    #inicio.hero[data-project]:not([data-project=""]) {
+        grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);
+    }
+
+    #inicio.hero[data-project]:not([data-project=""]) .hero-intro h1 {
+        font-size:clamp(1.6rem,7.8vw,3.8rem);
+    }
+
+    #inicio.hero[data-project]:not([data-project=""]) .hero-intro .hero-description {
+        font-size:clamp(.95rem,4vw,1.42rem);
+        max-width:100%;
+    }
+
     #inicio.hero[data-project]:not([data-project=""]) .hero-intro {
         align-self:center;
         padding-top:0;
@@ -56,8 +69,8 @@
     }
 
     #inicio .hero-media > img.hero-project-slide {
-        inset:0 auto 0 -4px;
-        width:calc(100% + clamp(12px,4vw,26px) + 4px);
+        inset:0 auto 0 0;
+        width:calc(100% + clamp(6px,2vw,13px));
         height:100%;
         max-width:none;
         max-height:none;
