@@ -95,3 +95,15 @@
         max-height:none;
     }
 }
+
+@media (min-width:801px) {
+    #inicio.hero[data-project="imobly"] {
+        grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr);
+    }
+    #inicio .hero-media > img.hero-project-slide[data-project="imobly"] {
+        inset:0;
+        width:100%;
+        height:100%;
+        object-fit:contain;
+    }
+}
