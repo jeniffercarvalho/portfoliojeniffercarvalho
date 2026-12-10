@@ -64,6 +64,16 @@
         max-width:100%;
     }
 
+    #inicio.hero[data-project]:not([data-project=""]) .hero-media {
+        align-self:center;
+        height:min(106vw, 590px);
+        height:min(106vw, clamp(220px, calc(100dvh - 190px), 590px));
+    }
+
+    #inicio.hero[data-project]:not([data-project=""]) .hero-media > img:not(.hero-project-slide) {
+        position:absolute;
+    }
+
     #inicio.hero[data-project]:not([data-project=""]) .hero-intro {
         align-self:center;
         padding-top:0;
