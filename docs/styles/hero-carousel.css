@@ -42,12 +42,17 @@
         align-content:center;
     }
 
-    #inicio.hero[data-project]:not([data-project=""]) {
+    #inicio.hero[data-project="imobly"] {
         grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);
     }
 
     #inicio.hero[data-project="sd-pdv"] {
-        grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);
+        grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);
+    }
+
+    #inicio.hero[data-project="sd-pdv"] .hero-intro .btn-primary {
+        white-space:normal;
+        text-align:center;
     }
 
     #inicio.hero[data-project]:not([data-project=""]) .hero-intro h1 {
