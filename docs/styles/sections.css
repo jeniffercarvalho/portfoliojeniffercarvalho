@@ -517,11 +517,10 @@ body:has(.portfolio-sections) a:focus-visible,body:has(.portfolio-sections) butt
 @media (max-width:800px) {
     body:has(.portfolio-sections) .site-header .header-inner { min-height:72px; }
     #inicio.hero {
-        min-height:calc(100vh - 73px);
-        min-height:calc(100svh - 73px);
+        min-height:0;
         grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);
-        grid-template-rows:minmax(min-content,1fr) auto;
-        align-content:stretch;
+        grid-template-rows:auto auto;
+        align-content:start;
         align-items:center;
         column-gap:4px;
         row-gap:12px;
@@ -559,7 +558,7 @@ body:has(.portfolio-sections) a:focus-visible,body:has(.portfolio-sections) butt
         grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);
         align-items:start;
         padding-top:clamp(10px,3vw,24px);
-        padding-bottom:clamp(22px,8vh,64px);
+        padding-bottom:clamp(18px,4vw,28px);
     }
     #inicio .hero-intro {
         align-self:start;
