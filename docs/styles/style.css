@@ -707,3 +707,13 @@ body:has(#inicio.hero) .brand .icon { color: #00baf1; }
     body .site-header .header-cv { min-height: 44px; padding-inline: clamp(12px, 4vw, 22px); font-size: .875rem; gap: 8px; white-space: nowrap; }
     body:has(.portfolio-sections) .site-header .header-cv { padding-inline: clamp(12px, 4vw, 22px); }
 }
+
+#projetos .project-card .project-media--imobly {
+    aspect-ratio:1908 / 940;
+}
+#projetos .project-card .project-media--imobly img {
+    object-fit:contain;
+}
+#projetos .project-card:hover .project-media--imobly img {
+    transform:none;
+}
