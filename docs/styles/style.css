@@ -717,3 +717,5 @@ body:has(#inicio.hero) .brand .icon { color: #00baf1; }
 #projetos .project-card:hover .project-media--imobly img {
     transform:none;
 }
+
+#projetos .project-card:hover .project-media--pdv img { transform:none; }
